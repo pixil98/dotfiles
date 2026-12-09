@@ -18,8 +18,15 @@ alias fgh='flux get helmreleases -A'
 
 # Each lab environment is a directory with its own kubeconfig and talosconfig:
 #   $LAB_DIR/<env>/{kubeconfig,talosconfig}
-# `lab <env>` points kubectl/talosctl/k9s at it for this shell only.
-# `lab` with no args shows what's active; `lab off` clears it.
+# By default kubectl, flux, helm, k9s and talosctl use the config in the current
+# directory, so a command talks to the cluster whose directory you're in.
+# Anywhere else they fail rather than reach a cluster you didn't mean.
+export KUBECONFIG=./kubeconfig
+export TALOSCONFIG=./talosconfig
+
+# `lab <env>` pins this shell to one environment, wherever you cd, until
+# `lab off` goes back to the current directory's config.
+# `lab` with no args shows what's active.
 export LAB_DIR="${LAB_DIR:-$HOME/homelab-deployments}"
 
 lab() {
@@ -31,7 +38,7 @@ lab() {
       return
       ;;
     off)
-      unset KUBECONFIG TALOSCONFIG
+      export KUBECONFIG=./kubeconfig TALOSCONFIG=./talosconfig
       return
       ;;
   esac
