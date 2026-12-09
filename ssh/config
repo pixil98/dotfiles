@@ -1,0 +1,35 @@
+# ~/.ssh/config — managed by dotfiles (ssh/config).
+#
+# Host-specific blocks go in ~/.ssh/config.d/*.conf (not tracked), e.g.:
+#
+#   Host bastion
+#     HostName bastion.example.org
+#     User aaron
+#
+#   Host hobbes
+#     HostName hobbes.lab.reisman.org
+#     User root
+#     ProxyJump bastion        # only needed from outside the lab network
+#
+# ssh uses the FIRST value it finds for each option, so the includes come
+# before the defaults below.
+
+Include config.d/*.conf
+
+Host *
+  # Keep idle connections alive through NAT/firewalls.
+  ServerAliveInterval 60
+  ServerAliveCountMax 3
+
+  # Reuse one TCP connection for repeat ssh/scp/git to the same host.
+  ControlMaster auto
+  ControlPath ~/.ssh/sockets/%C
+  ControlPersist 10m
+
+  # Never forward the agent by default; use ProxyJump instead.
+  ForwardAgent no
+  AddKeysToAgent yes
+
+  # macOS: store key passphrases in Keychain. Ignored on Linux.
+  IgnoreUnknown UseKeychain
+  UseKeychain yes

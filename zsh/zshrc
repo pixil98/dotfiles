@@ -1,0 +1,57 @@
+# ~/.zshrc — managed by dotfiles (zsh/zshrc). Used on macOS.
+# Machine-specific additions go in ~/.shellrc.local (not tracked).
+
+DOTFILES="${${(%):-%x}:A:h:h}"
+
+# Homebrew (Apple Silicon or Intel)
+for _brew in /opt/homebrew/bin/brew /usr/local/bin/brew; do
+  [[ -x $_brew ]] && eval "$($_brew shellenv)" && break
+done
+unset _brew
+
+# --- History ----------------------------------------------------------------
+HISTFILE=~/.zsh_history
+HISTSIZE=50000
+SAVEHIST=100000
+setopt EXTENDED_HISTORY SHARE_HISTORY HIST_IGNORE_ALL_DUPS HIST_IGNORE_SPACE HIST_REDUCE_BLANKS
+
+# --- Options ----------------------------------------------------------------
+setopt AUTO_CD INTERACTIVE_COMMENTS NO_BEEP
+bindkey -e   # emacs-style line editing (same as bash)
+
+# --- Completion -------------------------------------------------------------
+[[ -n ${HOMEBREW_PREFIX:-} ]] && fpath=("$HOMEBREW_PREFIX/share/zsh/site-functions" $fpath)
+autoload -Uz compinit && compinit
+zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'   # case-insensitive
+zstyle ':completion:*' menu select
+
+# --- Shared config ----------------------------------------------------------
+. "$DOTFILES/shell/common.sh"
+. "$DOTFILES/shell/k8s.sh"
+
+if have kubectl; then
+  source <(kubectl completion zsh)
+  compdef k=kubectl
+fi
+if have talosctl; then
+  source <(talosctl completion zsh)
+  compdef t=talosctl
+fi
+have tofu && { autoload -U +X bashcompinit && bashcompinit; complete -C "$(command -v tofu)" tofu tf; }
+_lab() { _values 'environment' off ${(f)"$(cd $LAB_DIR 2>/dev/null && ls -d */ 2>/dev/null | tr -d /)"} }
+compdef _lab lab
+
+# --- Tool integrations ------------------------------------------------------
+have fzf && source <(fzf --zsh)
+have direnv && eval "$(direnv hook zsh)"
+have zoxide && eval "$(zoxide init zsh)"
+
+if have starship; then
+  eval "$(starship init zsh)"
+else
+  PROMPT='%F{green}%n@%m%f:%F{blue}%~%f%# '
+fi
+
+# --- Local overrides --------------------------------------------------------
+[[ -f ~/.shellrc.local ]] && . ~/.shellrc.local
+true

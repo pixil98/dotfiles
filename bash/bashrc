@@ -1,0 +1,70 @@
+# ~/.bashrc — managed by dotfiles (~/src/dotfiles/bash/bashrc).
+# Machine-specific additions go in ~/.shellrc.local (not tracked).
+
+# Non-interactive shells (scp, rsync, scripts): do nothing.
+case $- in *i*) ;; *) return ;; esac
+
+DOTFILES="$(dirname "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")")"
+
+# --- History ----------------------------------------------------------------
+HISTCONTROL=ignoreboth:erasedups
+HISTSIZE=50000
+HISTFILESIZE=100000
+HISTTIMEFORMAT='%F %T  '
+shopt -s histappend cmdhist
+# Append after every command so multiple sessions (tmux panes) don't clobber each other.
+PROMPT_COMMAND="history -a${PROMPT_COMMAND:+; $PROMPT_COMMAND}"
+
+# --- Shell options ----------------------------------------------------------
+shopt -s checkwinsize globstar autocd cdspell dirspell
+
+# --- Debian niceties (from /etc/skel/.bashrc) -------------------------------
+[ -x /usr/bin/lesspipe ] && eval "$(SHELL=/bin/sh lesspipe)"
+if [ -x /usr/bin/dircolors ]; then
+  eval "$(dircolors -b)"
+  alias ls='ls --color=auto'
+fi
+if ! shopt -oq posix; then
+  if [ -f /usr/share/bash-completion/bash_completion ]; then
+    . /usr/share/bash-completion/bash_completion
+  elif [ -f /etc/bash_completion ]; then
+    . /etc/bash_completion
+  fi
+fi
+
+# --- Shared config ----------------------------------------------------------
+. "$DOTFILES/shell/common.sh"
+. "$DOTFILES/shell/k8s.sh"
+
+# --- Completions ------------------------------------------------------------
+if have kubectl; then
+  . <(kubectl completion bash)
+  complete -o default -F __start_kubectl k
+fi
+if have talosctl; then
+  . <(talosctl completion bash)
+  complete -o default -F __start_talosctl t
+fi
+have helm && . <(helm completion bash)
+have flux && . <(flux completion bash)
+have tofu && complete -C "$(command -v tofu)" tofu tf
+_lab_complete() {
+  local cur=${COMP_WORDS[COMP_CWORD]}
+  COMPREPLY=($(compgen -W "off $(cd "$LAB_DIR" 2>/dev/null && ls -d */ 2>/dev/null | tr -d /)" -- "$cur"))
+}
+complete -F _lab_complete lab
+
+# --- Tool integrations ------------------------------------------------------
+have fzf && eval "$(fzf --bash)"          # Ctrl-R history, Ctrl-T files, Alt-C cd
+have direnv && eval "$(direnv hook bash)"
+have zoxide && eval "$(zoxide init bash)" # `z <partial dir>`
+
+if have starship; then
+  eval "$(starship init bash)"
+else
+  PS1='\[\e[32m\]\u@\h\[\e[0m\]:\[\e[34m\]\w\[\e[0m\]\$ '
+fi
+
+# --- Local overrides --------------------------------------------------------
+[ -f "$HOME/.shellrc.local" ] && . "$HOME/.shellrc.local"
+true
