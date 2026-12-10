@@ -1,27 +1,27 @@
 #!/usr/bin/env bash
-# Install CLI tools on Debian/Ubuntu. Safe to re-run.
-#   apt packages  -> system-wide (needs sudo)
-#   k9s, talosctl, flux -> ~/.local/bin from GitHub releases (checksum-verified)
+# Install CLI tools on Debian 13 (trixie). Safe to re-run.
+#   apt packages     -> system-wide (needs sudo)
+#   talosctl, flux   -> ~/.local/bin from GitHub releases (checksum-verified)
 #
 # Pin versions with env vars, e.g. TALOS_VERSION=v1.11.5 ./packages/debian.sh
 # (talosctl should roughly match the Talos version your clusters run).
 set -euo pipefail
 
-APT_PACKAGES=(
-  tmux fzf fd-find bat eza direnv starship zoxide git-delta
-  vim shellcheck kubectx ripgrep jq yq curl
-)
+# curl and jq are needed by this script itself.
+APT_PACKAGES=(tmux fzf starship glab vim curl jq)
 
 echo "==> apt packages"
 sudo apt-get update -qq
 sudo apt-get install -y --no-install-recommends "${APT_PACKAGES[@]}"
 
+# yq: the Go version (mikefarah/yq), which is only in trixie-backports.
+# The plain "yq" package is a different, Python-based tool, and installing
+# it replaces yq-go. "yq-" makes sure it's removed.
+echo "==> yq-go (backports)"
+sudo apt-get install -y -t trixie-backports yq-go yq-
+
 BIN="$HOME/.local/bin"
 mkdir -p "$BIN"
-
-# Debian renames these binaries; give them their usual names.
-ln -sf /usr/bin/fdfind "$BIN/fd"
-ln -sf /usr/bin/batcat "$BIN/bat"
 
 case "$(uname -m)" in
   x86_64) ARCH=amd64 ;;
@@ -45,17 +45,6 @@ curl -fsSL -o "$TMP/sha256sum.txt" "$base/sha256sum.txt"
 (cd "$TMP" && grep " talosctl-linux-$ARCH\$" sha256sum.txt | sha256sum -c -)
 install -m 0755 "$TMP/talosctl-linux-$ARCH" "$BIN/talosctl"
 
-# --- k9s --------------------------------------------------------------------
-K9S_VERSION="${K9S_VERSION:-$(latest derailed/k9s)}"
-echo "==> k9s $K9S_VERSION"
-base="https://github.com/derailed/k9s/releases/download/$K9S_VERSION"
-f="k9s_Linux_$ARCH.tar.gz"
-curl -fsSL -o "$TMP/$f" "$base/$f"
-curl -fsSL -o "$TMP/k9s.sha256" "$base/checksums.sha256"
-(cd "$TMP" && grep " $f\$" k9s.sha256 | sha256sum -c -)
-tar -xzf "$TMP/$f" -C "$TMP" k9s
-install -m 0755 "$TMP/k9s" "$BIN/k9s"
-
 # --- flux -------------------------------------------------------------------
 FLUX_VERSION="${FLUX_VERSION:-$(latest fluxcd/flux2)}"
 echo "==> flux $FLUX_VERSION"
@@ -69,4 +58,4 @@ tar -xzf "$TMP/$f" -C "$TMP" flux
 install -m 0755 "$TMP/flux" "$BIN/flux"
 
 echo
-echo "Done. Installed to $BIN: talosctl k9s flux"
+echo "Done. Installed to $BIN: talosctl flux"

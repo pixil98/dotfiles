@@ -34,30 +34,16 @@ fi
 
 # --- Shared config ----------------------------------------------------------
 . "$DOTFILES/shell/common.sh"
-. "$DOTFILES/shell/k8s.sh"
 
-# --- Completions ------------------------------------------------------------
-if have kubectl; then
-  . <(kubectl completion bash)
-  complete -o default -F __start_kubectl k
-fi
-if have talosctl; then
-  . <(talosctl completion bash)
-  complete -o default -F __start_talosctl t
-fi
+# --- Tab completion for CLI tools -------------------------------------------
+have kubectl && . <(kubectl completion bash)
+have talosctl && . <(talosctl completion bash)
 have helm && . <(helm completion bash)
 have flux && . <(flux completion bash)
-have tofu && complete -C "$(command -v tofu)" tofu tf
-_lab_complete() {
-  local cur=${COMP_WORDS[COMP_CWORD]}
-  COMPREPLY=($(compgen -W "off $(cd "$LAB_DIR" 2>/dev/null && ls -d */ 2>/dev/null | tr -d /)" -- "$cur"))
-}
-complete -F _lab_complete lab
+have tofu && complete -C "$(command -v tofu)" tofu
 
 # --- Tool integrations ------------------------------------------------------
 have fzf && eval "$(fzf --bash)"          # Ctrl-R history, Ctrl-T files, Alt-C cd
-have direnv && eval "$(direnv hook bash)"
-have zoxide && eval "$(zoxide init bash)" # `z <partial dir>`
 
 if have starship; then
   eval "$(starship init bash)"

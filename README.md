@@ -9,7 +9,7 @@ symlink script — no dotfile manager required.
 git clone https://github.com/pixil98/dotfiles ~/src/dotfiles
 cd ~/src/dotfiles
 
-./packages/debian.sh                      # Linux (Debian/Ubuntu)
+./packages/debian.sh                      # Linux (Debian 13)
 brew bundle --file=packages/Brewfile      # macOS
 
 ./install.sh                              # symlink configs into $HOME
@@ -20,14 +20,26 @@ Then fill in your git identity in `~/.gitconfig.local` and open a new shell.
 `install.sh` is safe to re-run. Anything it would replace is moved to
 `~/.dotfiles-backup/<timestamp>/` first.
 
+## What gets installed
+
+| Tool       | What it is                                          | Linux source |
+|------------|-----------------------------------------------------|--------------|
+| tmux       | terminal multiplexer                                | apt |
+| fzf        | fuzzy finder: Ctrl-R history, Ctrl-T files, Alt-C cd | apt |
+| starship   | the prompt (git branch, active k8s cluster)         | apt |
+| yq         | Go version (mikefarah/yq), package `yq-go`          | apt (trixie-backports) |
+| vim, curl, jq | basics; curl/jq are used by `debian.sh` itself   | apt |
+| talosctl   | Talos node management                               | GitHub release → `~/.local/bin` |
+| flux       | Flux CLI                                            | GitHub release → `~/.local/bin` |
+| glab       | GitLab CLI                                          | apt |
+
 ## Layout
 
 | Repo path                | Linked to                 | Notes |
 |--------------------------|---------------------------|-------|
 | `bash/bashrc`            | `~/.bashrc`               | Linux shell |
 | `zsh/zshrc`              | `~/.zshrc`                | macOS shell |
-| `shell/common.sh`        | (sourced by both)         | PATH, env, aliases |
-| `shell/k8s.sh`           | (sourced by both)         | kubectl/talos aliases, `lab` |
+| `shell/common.sh`        | (sourced by both)         | PATH, EDITOR, `terraform=tofu` |
 | `git/gitconfig`          | `~/.gitconfig`            | |
 | `git/ignore`             | `~/.config/git/ignore`    | global gitignore |
 | `tmux/tmux.conf`         | `~/.tmux.conf`            | |
@@ -44,29 +56,13 @@ Because they're symlinks, editing a file in the repo takes effect immediately
 - `~/.gitconfig.local` — `[user]` name/email, work overrides
 - `~/.ssh/config.d/*.conf` — host blocks
 
-## Daily use
+## Notes
 
-**Lab clusters.** `lab <env>` points kubectl, talosctl, and k9s at
-`$LAB_DIR/<env>/{kubeconfig,talosconfig}` (default `LAB_DIR=~/homelab-deployments`)
-for the current shell only. It tab-completes. The prompt shows the active cluster
-and turns **red for production**. `lab` shows status; `lab off` clears it.
-
-```sh
-lab production
-k get nodes          # k = kubectl
-t health             # t = talosctl
-k9s
-```
-
-**Shell.** `Ctrl-R` fuzzy history, `Ctrl-T` fuzzy file picker, `Alt-C` fuzzy cd,
-`z <part-of-dir>` jumps to frequent directories. `ll` / `la` / `lt` for listings.
-`terraform` and `tf` run `tofu`.
-
-**git aliases.** `g st`, `g lg`, `g ds`, `g ca`, `g undo`, `g unstage`. See `git/gitconfig`.
+**Prompt.** When `KUBECONFIG` points at a cluster, the prompt shows it.
+Production shows as a red **⎈ PROD**.
 
 **tmux.** Prefix is the default `C-b`. `|` and `-` split, `h/j/k/l` move between panes,
 `r` reloads the config. Mouse is on. Copying over SSH reaches your local clipboard (OSC52).
-When tmux runs inside tmux (Mac → bastion), press `C-b C-b` to send the prefix to the inner session.
 
 ## Adding a new dotfile
 

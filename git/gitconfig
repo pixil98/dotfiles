@@ -6,9 +6,6 @@
 
 [init]
 	defaultBranch = main
-[core]
-	# Use delta if installed, plain less otherwise.
-	pager = "command -v delta >/dev/null 2>&1 && exec delta || exec less -FRX"
 [pull]
 	ff = only
 [push]
@@ -32,25 +29,6 @@
 	sort = version:refname
 [help]
 	autocorrect = prompt
-
-[delta]
-	navigate = true
-	line-numbers = true
-
-[alias]
-	st = status -sb
-	co = checkout
-	sw = switch
-	br = branch
-	ci = commit
-	ca = commit --amend --no-edit
-	d = diff
-	ds = diff --staged
-	lg = log --graph --pretty=format:'%C(yellow)%h%C(reset) %C(green)(%cr)%C(reset) %s %C(blue)<%an>%C(reset)%C(auto)%d%C(reset)'
-	last = log -1 HEAD --stat
-	unstage = restore --staged
-	undo = reset --soft HEAD~1
-	wip = !git add -A && git commit -m wip
 
 # GitHub auth via the gh CLI (resolved from PATH, so it works on Linux and macOS).
 [credential "https://github.com"]

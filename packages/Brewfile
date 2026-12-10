@@ -1,26 +1,18 @@
 # macOS packages: brew bundle --file=packages/Brewfile
+# Mirrors packages/debian.sh plus the tools already used on the bastion.
 tap "siderolabs/tap"
 
 brew "tmux"
 brew "fzf"
-brew "fd"
-brew "bat"
-brew "eza"
-brew "direnv"
 brew "starship"
-brew "zoxide"
-brew "git-delta"
 brew "vim"
-brew "shellcheck"
-brew "ripgrep"
 brew "jq"
-brew "yq"
-brew "gh"
+brew "yq"          # Homebrew's yq IS the Go version (mikefarah/yq)
 
 brew "kubectl"
-brew "kubectx"
 brew "helm"
-brew "k9s"
+brew "opentofu"
+brew "gh"
+brew "glab"
 brew "fluxcd/tap/flux"
 brew "siderolabs/tap/talosctl"
-brew "opentofu"

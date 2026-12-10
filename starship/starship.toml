@@ -25,7 +25,7 @@ format = "[$symbol$branch]($style) "
 min_time = 3000
 format = "[took $duration]($style) "
 
-# Shown whenever a kubeconfig is active (e.g. after `lab production`).
+# Shown whenever a kubeconfig is active (e.g. KUBECONFIG is set).
 [kubernetes]
 disabled = false
 format = '[⎈ $context](bold blue) '

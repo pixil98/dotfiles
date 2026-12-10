@@ -27,24 +27,14 @@ zstyle ':completion:*' menu select
 
 # --- Shared config ----------------------------------------------------------
 . "$DOTFILES/shell/common.sh"
-. "$DOTFILES/shell/k8s.sh"
 
-if have kubectl; then
-  source <(kubectl completion zsh)
-  compdef k=kubectl
-fi
-if have talosctl; then
-  source <(talosctl completion zsh)
-  compdef t=talosctl
-fi
-have tofu && { autoload -U +X bashcompinit && bashcompinit; complete -C "$(command -v tofu)" tofu tf; }
-_lab() { _values 'environment' off ${(f)"$(cd $LAB_DIR 2>/dev/null && ls -d */ 2>/dev/null | tr -d /)"} }
-compdef _lab lab
+# --- Tab completion for CLI tools -------------------------------------------
+have kubectl && source <(kubectl completion zsh)
+have talosctl && source <(talosctl completion zsh)
+have tofu && { autoload -U +X bashcompinit && bashcompinit; complete -C "$(command -v tofu)" tofu; }
 
 # --- Tool integrations ------------------------------------------------------
 have fzf && source <(fzf --zsh)
-have direnv && eval "$(direnv hook zsh)"
-have zoxide && eval "$(zoxide init zsh)"
 
 if have starship; then
   eval "$(starship init zsh)"
