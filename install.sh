@@ -20,7 +20,20 @@ tmux/tmux.conf:.tmux.conf
 vim/vimrc:.vimrc
 starship/starship.toml:.config/starship.toml
 ssh/config:.ssh/config
+claude/CLAUDE.md:.claude/CLAUDE.md
+claude/statusline.py:.claude/statusline.py
 "
+
+# Deep-merge two JSON objects: values from the second (the baseline) win,
+# arrays are unioned so entries that only exist in the first survive.
+JQ_DEEP_MERGE='
+def merge($a; $b):
+  if ($a|type) == "object" and ($b|type) == "object" then
+    reduce ($b|keys_unsorted[]) as $k ($a; .[$k] = merge($a[$k]; $b[$k]))
+  elif ($a|type) == "array" and ($b|type) == "array" then
+    $a + ($b - $a)
+  else $b end;
+merge(.[0]; .[1])'
 
 link() {
   local src="$DOTFILES/$1" dest="$HOME/$2"
@@ -37,6 +50,46 @@ link() {
   fi
   ln -s "$src" "$dest"
   echo "  link    ~/$2"
+}
+
+# Claude Code rewrites ~/.claude/settings.json itself (/model, /config,
+# plugins), so it can't be a symlink. Merge the baseline into the real file
+# instead. Whatever else is in it stays machine-local.
+merge_claude_settings() {
+  local base="$DOTFILES/claude/settings.base.json"
+  local rel=".claude/settings.json"
+  local dest="$HOME/$rel"
+  local tmp
+
+  if ! command -v jq >/dev/null 2>&1; then
+    echo "  skip    ~/$rel (jq not installed)"
+    return
+  fi
+
+  mkdir -p "$(dirname "$dest")"
+  tmp="$(mktemp "$dest.XXXXXX")"
+  if [ -f "$dest" ]; then
+    if ! jq -s "$JQ_DEEP_MERGE" "$dest" "$base" > "$tmp"; then
+      rm -f "$tmp"
+      echo "  error   ~/$rel or $base is not valid JSON" >&2
+      exit 1
+    fi
+  else
+    jq . "$base" > "$tmp"
+  fi
+
+  if [ -f "$dest" ] && [ ! -L "$dest" ] && cmp -s "$tmp" "$dest"; then
+    rm -f "$tmp"
+    echo "  ok      ~/$rel"
+    return
+  fi
+  if [ -e "$dest" ]; then
+    mkdir -p "$BACKUP_DIR/$(dirname "$rel")"
+    cp -p "$dest" "$BACKUP_DIR/$rel"
+    echo "  backup  ~/$rel -> $BACKUP_DIR/$rel"
+  fi
+  mv "$tmp" "$dest"
+  echo "  merge   ~/$rel"
 }
 
 echo "Linking dotfiles from $DOTFILES"
@@ -58,6 +111,16 @@ if [ ! -f "$HOME/.gitconfig.local" ]; then
 EOF
   echo "  create  ~/.gitconfig.local (fill in [user])"
 fi
+
+# Machine-specific Claude instructions, imported by ~/.claude/CLAUDE.md.
+if [ ! -f "$HOME/.claude/CLAUDE.local.md" ]; then
+  cat > "$HOME/.claude/CLAUDE.local.md" <<'EOF'
+<!-- Machine-specific instructions for Claude (not tracked in dotfiles). Imported by ~/.claude/CLAUDE.md. -->
+EOF
+  echo "  create  ~/.claude/CLAUDE.local.md"
+fi
+
+merge_claude_settings
 
 echo
 echo "Done. Packages: run packages/debian.sh (Linux) or 'brew bundle --file=packages/Brewfile' (macOS)."

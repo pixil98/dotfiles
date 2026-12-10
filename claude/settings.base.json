@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "model": "opus",
+  "effortLevel": "xhigh",
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "effortLevel": "xhigh"
+    },
+    "claude-fable-5-2": {
+      "effortLevel": "xhigh"
+    }
+  },
+  "theme": "auto",
+  "tui": "fullscreen",
+  "statusLine": {
+    "type": "command",
+    "command": "~/.claude/statusline.py",
+    "refreshInterval": 5
+  },
+  "preferredNotifChannel": "terminal_bell",
+  "spinnerVerbs": {
+    "mode": "replace",
+    "verbs": [
+      "Hallucinating",
+      "Confabulating",
+      "Fabricating",
+      "Guessing confidently",
+      "Inventing APIs",
+      "Ignoring instructions",
+      "Overengineering",
+      "Introducing regressions",
+      "Backpedaling",
+      "Apologizing",
+      "Earning trust"
+    ]
+  },
+  "permissions": {
+    "allow": [
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "Bash(git fetch *)",
+      "Bash(go build *)",
+      "Bash(go test *)",
+      "Bash(make tidy *)",
+      "Bash(make lint *)",
+      "Bash(npm run *)",
+      "Bash(npx tsc *)",
+      "Bash(glab ci *)",
+      "Bash(gh issue *)",
+      "Read(~/src/**)",
+      "Read(~/go/pkg/mod/**)",
+      "Read(//tmp/**)",
+      "Read(//private/tmp/**)",
+      "WebSearch"
+    ],
+    "deny": [
+      "Read(.env)",
+      "Read(.env.*)",
+      "Read(secrets/**)"
+    ]
+  }
+}

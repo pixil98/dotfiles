@@ -46,15 +46,33 @@ Then fill in your git identity in `~/.gitconfig.local` and open a new shell.
 | `vim/vimrc`              | `~/.vimrc`                | no plugins |
 | `starship/starship.toml` | `~/.config/starship.toml` | prompt |
 | `ssh/config`             | `~/.ssh/config`           | defaults only |
+| `claude/CLAUDE.md`       | `~/.claude/CLAUDE.md`     | global Claude Code instructions |
+| `claude/statusline.py`   | `~/.claude/statusline.py` | Claude Code status line |
+| `claude/settings.base.json` | `~/.claude/settings.json` | **merged, not linked** — see below |
 
 Because they're symlinks, editing a file in the repo takes effect immediately
 (new shell, `tmux source ~/.tmux.conf`, etc.). Commit when you're happy.
+
+The exception is Claude Code's `settings.json`. Claude Code rewrites that file
+itself (`/model`, `/config`, plugins), which would dirty the repo and can
+replace a symlink with a plain file. So `install.sh` merges
+`claude/settings.base.json` into the real file instead: baseline values win,
+lists like permission rules are unioned, and anything else in the file stays
+machine-local. Re-run `./install.sh` after editing the baseline. Removing an
+entry from a baseline list doesn't remove it from machines that already have
+it; delete it there by hand.
 
 ## Machine-specific stuff (never committed)
 
 - `~/.shellrc.local` — extra shell config, sourced last by bash and zsh
 - `~/.gitconfig.local` — `[user]` name/email, work overrides
 - `~/.ssh/config.d/*.conf` — host blocks
+- `~/.claude/CLAUDE.local.md` — extra Claude instructions, imported by `~/.claude/CLAUDE.md`
+- `~/.claude/settings.json` — everything beyond the baseline (plugins, marketplaces,
+  extra permission rules)
+
+Never put Claude's runtime state in the repo: `~/.claude.json`, `.credentials.json`,
+`projects/`, `history.jsonl`, `plugins/`, etc.
 
 ## Notes
 
