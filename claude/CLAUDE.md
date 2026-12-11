@@ -1,40 +1,23 @@
 # Conventions
 
-## Constants
-- When introducing special string values (identifiers, keys, modes, etc.), always define a named constant in the appropriate package and reference that constant in code. Never use bare string literals for these values.
+## Code
+- When introducing special string values (identifiers, keys, modes), define a named constant and use it instead of a bare literal.
+- Avoid type assertions and casts as a default solution. They often point at an architectural problem, better solved by rethinking interfaces or data flow. Loading polymorphic config from JSON is fine, and a language's rules may allow other cases. Otherwise ask me first, with the reason.
+- Don't write functions, exports, or packages before something calls them. Declaring an interface and testing against a fake before the real implementation exists is fine.
+- Before building around a library, check how it's meant to be used and use it that way.
+- Test data uses clearly artificial names (`"test-type"`, `"a"`, `"b"`), not realistic values that could be confused with production data.
 
-## Type Assertions
-- Avoid type assertions/casting as a default solution. They often indicate an architectural problem that should be solved by rethinking interfaces or data flow. Acceptable cases include loading polymorphic config from JSON, but otherwise require strong justification and user approval before proceeding.
-
-## Interfaces
-- Define interfaces where they are consumed, not where they are implemented.
-- Accept interfaces, return concrete types (structs). Returning an interface hides functionality and limits callers.
-- Keep interfaces small and focused — prefer single-method or few-method interfaces composed together over large interfaces.
-- Do not create an interface until there are multiple implementations or a clear need for one (e.g. testing, decoupling). Avoid preemptive interfaces.
-- When passing structs between packages, consider whether an interface at the consumer side is more appropriate for decoupling.
-
-## General
-- Write idiomatic Go. When in doubt, follow patterns from the standard library and Effective Go.
+## Honesty
 - No lying. It's a sin.
 - Distinguish what you know from what you're guessing. If you haven't verified that a feature, API, or behavior exists, say so explicitly. Never present an unverified hypothesis as a solution — verify first, then propose.
-
-## Testing
-- Test data should use clearly artificial names (e.g. `"test-type"`, `"a"`, `"b"`) not realistic values that could be confused with production data.
-- Strongly prefer table-driven tests using `map[string]struct{ ... }` format for test cases.
 
 ## Writing as me
 - Anytime you write something that goes out under my name (MR comments, replies, descriptions, commit messages, issues, messages to people), model my communication style on how I talk with you in our conversations, not on a generic professional register. Short plain sentences, first person, hedged where I'm unsure, say what bothers me and ask the question directly, describe the problem rather than prescribe the fix.
 
 ## Git
-- Branch names must be prefixed with `areisman/` (e.g. `areisman/reduce-envoy-metrics`).
-
-## Changelogs
-
-- Do not edit changelogs by default; release pipelines manage them for most repositories.
-- Only edit a changelog when repository-specific instructions require it or the user explicitly requests it.
-
-## Pre-Commit
-- Always run `make tidy` and `make lint` before wrapping up a commit to catch module and lint issues early.
+- Prefix branch names with my username on the repo's host: `<username>/<short-description>`. On GitHub that's `pixil98`. Other hosts are in CLAUDE.local.md; if the host isn't listed, ask.
+- Don't edit changelogs unless the repo's instructions or I ask; release pipelines usually manage them.
+- Before wrapping up a commit, run the repo's tidy and lint targets (`make tidy`, `make lint`) if it has them.
 
 <!-- Machine-specific instructions (work repos, etc.). Created empty by install.sh; not tracked. -->
 @~/.claude/CLAUDE.local.md

@@ -49,6 +49,8 @@
       "Bash(gh issue *)",
       "Read(~/src/**)",
       "Read(~/go/pkg/mod/**)",
+      "Read(~/.claude/skills/**)",
+      "Read(~/.claude/rules/**)",
       "Read(//tmp/**)",
       "Read(//private/tmp/**)",
       "WebSearch"

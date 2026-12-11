@@ -48,6 +48,8 @@ Then fill in your git identity in `~/.gitconfig.local` and open a new shell.
 | `ssh/config`             | `~/.ssh/config`           | defaults only |
 | `claude/CLAUDE.md`       | `~/.claude/CLAUDE.md`     | global Claude Code instructions |
 | `claude/statusline.py`   | `~/.claude/statusline.py` | Claude Code status line |
+| `claude/skills/<name>/`  | `~/.claude/skills/<name>` | one link per skill; other skills there are left alone |
+| `claude/rules/<name>.md` | `~/.claude/rules/<name>.md` | one link per rule; `paths:` rules load only for matching files |
 | `claude/settings.base.json` | `~/.claude/settings.json` | **merged, not linked** — see below |
 
 Because they're symlinks, editing a file in the repo takes effect immediately

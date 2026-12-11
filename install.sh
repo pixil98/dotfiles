@@ -97,6 +97,21 @@ for pair in $LINKS; do
   link "${pair%%:*}" "${pair#*:}"
 done
 
+# Claude skills are linked one by one: ~/.claude/skills also holds skills that
+# other tools install and sync, which must be left alone.
+for dir in "$DOTFILES"/claude/skills/*/; do
+  [ -d "$dir" ] || continue
+  name="$(basename "$dir")"
+  link "claude/skills/$name" ".claude/skills/$name"
+done
+
+# Rules are linked one by one too, so machine-local rules can sit beside them.
+for file in "$DOTFILES"/claude/rules/*.md; do
+  [ -f "$file" ] || continue
+  name="$(basename "$file")"
+  link "claude/rules/$name" ".claude/rules/$name"
+done
+
 # SSH needs these dirs to exist with tight permissions.
 mkdir -p "$HOME/.ssh/config.d" "$HOME/.ssh/sockets"
 chmod 700 "$HOME/.ssh" "$HOME/.ssh/config.d" "$HOME/.ssh/sockets"
