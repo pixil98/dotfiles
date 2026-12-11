@@ -6,3 +6,7 @@
 .envrc.local
 .idea/
 .vscode/
+
+# Claude Code files that are per-machine
+**/.claude/settings.local.json
+**/.claude/.cc-writes/

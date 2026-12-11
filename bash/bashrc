@@ -16,7 +16,9 @@ shopt -s histappend cmdhist
 PROMPT_COMMAND="history -a${PROMPT_COMMAND:+; $PROMPT_COMMAND}"
 
 # --- Shell options ----------------------------------------------------------
-shopt -s checkwinsize globstar autocd cdspell dirspell
+# globstar, autocd and dirspell need bash 4+; macOS ships 3.2, so skip what's missing.
+for _opt in checkwinsize globstar autocd cdspell dirspell; do shopt -s "$_opt" 2>/dev/null; done
+unset _opt
 
 # --- Debian niceties (from /etc/skel/.bashrc) -------------------------------
 [ -x /usr/bin/lesspipe ] && eval "$(SHELL=/bin/sh lesspipe)"
@@ -36,10 +38,10 @@ fi
 . "$DOTFILES/shell/common.sh"
 
 # --- Tab completion for CLI tools -------------------------------------------
-have kubectl && . <(kubectl completion bash)
-have talosctl && . <(talosctl completion bash)
-have helm && . <(helm completion bash)
-have flux && . <(flux completion bash)
+have kubectl && . <(_run_with_timeout 5 kubectl completion bash)
+have talosctl && . <(_run_with_timeout 5 talosctl completion bash)
+have helm && . <(_run_with_timeout 5 helm completion bash)
+have flux && . <(_run_with_timeout 5 flux completion bash)
 have tofu && complete -C "$(command -v tofu)" tofu
 
 # --- Tool integrations ------------------------------------------------------

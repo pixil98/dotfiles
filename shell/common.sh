@@ -19,6 +19,10 @@ export TALOSCONFIG=./talosconfig
 
 have() { command -v "$1" >/dev/null 2>&1; }
 
+# Runs a command with a time limit in seconds, so a tool that hangs can't stall
+# shell startup. Uses perl because macOS has no timeout(1).
+_run_with_timeout() { perl -e 'alarm shift; exec @ARGV' "$@" 2>/dev/null; }
+
 # --- Aliases ----------------------------------------------------------------
 # This machine uses OpenTofu; scripts should call tofu directly.
 alias terraform=tofu

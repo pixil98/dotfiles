@@ -29,8 +29,8 @@ zstyle ':completion:*' menu select
 . "$DOTFILES/shell/common.sh"
 
 # --- Tab completion for CLI tools -------------------------------------------
-have kubectl && source <(kubectl completion zsh)
-have talosctl && source <(talosctl completion zsh)
+have kubectl && source <(_run_with_timeout 5 kubectl completion zsh)
+have talosctl && source <(_run_with_timeout 5 talosctl completion zsh)
 have tofu && { autoload -U +X bashcompinit && bashcompinit; complete -C "$(command -v tofu)" tofu; }
 
 # --- Tool integrations ------------------------------------------------------
