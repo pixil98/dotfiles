@@ -25,6 +25,7 @@ Source: https://code.claude.com/docs/en/memory
 
 - Rules are markdown files in `~/.claude/rules/` (every project) and `.claude/rules/` (one project). Without `paths`, a rule loads at launch like CLAUDE.md.
 - With `paths`, a rule loads when Claude reads or edits a matching file. Running `go test` or a grep doesn't trigger it.
+- Observed 2026-12-11, not in the docs: in a subagent, a plain `cat file.go` in Bash loaded a `paths` rule, while `cd DIR && cat file.go | sed -n …` didn't appear to. Reviews that read code through `git show` and Bash got the rule late, after most of the reading. A skill that needs a rule's content shouldn't count on it being loaded; give the rule's path.
 - `paths` is the only field a rule reads; others are ignored without an error. YAML that doesn't parse makes the rule load as if it had no `paths`, and `claude --debug` shows the error.
 - User-level patterns are relative to the primary working directory. `**/*.go` matches at any depth, and brace expansion such as `*.{ts,tsx}` works.
 - `/context all` lists loaded rules under Memory files.

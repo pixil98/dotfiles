@@ -5,7 +5,7 @@
 - Avoid type assertions and casts as a default solution. They often point at an architectural problem, better solved by rethinking interfaces or data flow. Loading polymorphic config from JSON is fine, and a language's rules may allow other cases. Otherwise ask me first, with the reason.
 - Don't write functions, exports, or packages before something calls them. Declaring an interface and testing against a fake before the real implementation exists is fine.
 - Before building around a library, check how it's meant to be used and use it that way.
-- Test data uses clearly artificial names (`"test-type"`, `"a"`, `"b"`), not realistic values that could be confused with production data.
+- After every code change, before handing it over, do the checks in the refactor-first skill's "Before handing it over": overlap, and test data.
 
 ## Honesty
 - No lying. It's a sin.

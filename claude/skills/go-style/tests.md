@@ -56,6 +56,20 @@ on the case if a meaningful name isn't obvious.
 - **Don't gate test logic on the test name.** Add an explicit test-case
   field instead of `if t.Name() == "X"`.
 
+### Test data
+- **Names in test data are obviously fake**: `"foo"`, `"bar"`,
+  `"test-type"`. Never use ones that look real, and that includes names
+  taken from the project's own data, such as its sample content or config.
+  If test data ever gets crossed with real data, it should be plain which is
+  which.
+- **That covers the types, fields and functions a test declares**, not just
+  its strings. A test type named after one of the project's, with the real
+  one's field names and states, copies it as surely as an id taken from the
+  project's data files does.
+- **A test that wants a realistic case keeps the real shape, not the real
+  words.** Mirror how the real data is built, with fields renamed to `Foo`,
+  `Bar` and `Qux`.
+
 ### Other test idioms
 - **`t.Run` for every subtest** so failures are reportable per-case.
 - **Report expected values before received values** in failure messages:
@@ -74,7 +88,7 @@ on the case if a meaningful name isn't obvious.
 - **Run `go test -race`** for code involving goroutines.
 - **Don't leak goroutines from tests.** Cancel any context, close any
   channel, and `wg.Wait()` before the test returns.
-- **Mock via interfaces defined in the consuming package**, not in the
-  implementing package (no preemptive interfaces).
+- **Fakes go through an interface.** [interfaces.md](interfaces.md) covers
+  when one is worth adding and which package declares it.
 - **Don't provide default implementations for mocks** that silently ignore
   unexpected calls — make them fail loudly.

@@ -2,7 +2,7 @@
 # Keep this POSIX-ish: no bash-only or zsh-only syntax.
 
 # --- PATH -------------------------------------------------------------------
-for d in "$HOME/.local/bin" "$HOME/bin"; do
+for d in "$HOME/.local/bin" "$HOME/bin" "$HOME/go/bin"; do
   case ":$PATH:" in *":$d:"*) ;; *) [ -d "$d" ] && PATH="$d:$PATH" ;; esac
 done
 export PATH

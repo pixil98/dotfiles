@@ -95,6 +95,3 @@ some of these; if the two ever differ, follow the rule.
 - **Keep package-only components unexported.** Components in an `internal/`
   package that are consumed by other packages in the module should generally
   be exported concrete types with unexported fields.
-- **Prefer concrete types** to exported interfaces "in case someone wants to
-  swap it later." Interfaces should be defined at the point of consumption,
-  not preemptively.

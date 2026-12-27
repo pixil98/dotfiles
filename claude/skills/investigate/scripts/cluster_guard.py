@@ -159,6 +159,8 @@ JQ_OUTSIDE_INPUT = re.compile(r"\b(env|import|include)\b")
 SEPARATOR_CHARS = set(";&|()<>")
 APPROVED_OPERATORS = {"|", "&&", "||", ";"}
 SHELLS = {"sh", "bash", "zsh", "dash"}
+# Runs its arguments as a shell command, like sh -c.
+EVAL = "eval"
 # Commands that run another command given later in their arguments.
 WRAPPERS = {"sudo", "env", "timeout", "nice", "nohup", "time", "command",
             "exec", "xargs", "watch", "find"}
@@ -168,6 +170,8 @@ KEYWORDS = {"if", "then", "else", "elif", "do", "while", "until", "!", "{",
 ASSIGNMENT = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*=")
 SHELL_COMMAND_FLAG = re.compile(r"^-[a-z]*c[a-z]*$")
 SECRET_RESOURCE = re.compile(r"(^|[,/])secrets?($|[,/.])", re.IGNORECASE)
+# kubectl flags that name resources from files, which may include Secrets.
+FILE_FLAGS = {"-f", "--filename", "-k", "--kustomize"}
 MENTIONS_TOOL = re.compile(r"\b(kubectl|helm|flux|talosctl)\b")
 # Redirects that discard output, which are safe to approve.
 DISCARDED_OUTPUT = re.compile(
@@ -228,6 +232,8 @@ def check_segment(segment, depth):
     word = os.path.basename(segment[i])
     if word in READS:
         return check_tool(word, segment[i + 1:])
+    if word == EVAL:
+        return needs_asking(" ".join(segment[i + 1:]), depth + 1)
     if word in SHELLS:
         for j in range(i + 1, len(segment) - 1):
             if SHELL_COMMAND_FLAG.match(segment[j]):
@@ -257,12 +263,13 @@ def check_tool(tool, args):
             return f"`{shown}` {NOT_A_READ}"
 
     if tool == "kubectl":
-        mentions_secret = any(SECRET_RESOURCE.search(a) for a in args)
+        mentions_secret = names_from_files(args) or any(
+            SECRET_RESOURCE.search(a) for a in args)
         if sub == "get" and mentions_secret and prints_object(args):
             return f"`kubectl get` on secrets {PRINTS_SECRETS}"
         if mentions_secret and verbose(args):
             return f"verbose kubectl on secrets {PRINTS_SECRETS}"
-        if sub == "config" and "--raw" in args:
+        if sub == "config" and raw(args):
             return f"`kubectl config view --raw` {PRINTS_SECRETS}"
     if tool == "talosctl" and sub == "get" and (
             any(hint in a.lower() for a in args for hint in TALOS_SECRET_HINTS)
@@ -294,23 +301,40 @@ def tool_positionals(tool, args):
 
 
 def prints_object(args):
-    return any(a.startswith("--raw") or a.startswith("-o")
-               or a.startswith("--output") or a.startswith("--template")
-               for a in args) or verbose(args)
+    return raw(args) or verbose(args) or any(
+        a.startswith(("-o", "--output", "--template")) for a in args)
+
+
+def output_values(args):
+    """Yield the value of each -o or --output flag."""
+    for i, arg in enumerate(args):
+        if arg in ("-o", "--output"):
+            yield args[i + 1] if i + 1 < len(args) else ""
+        elif arg.startswith("--output="):
+            yield arg.split("=", 1)[1]
+        elif arg.startswith("-o") and len(arg) > 2:
+            yield arg[2:].lstrip("=")
 
 
 def structured_output(args):
     # helm status -o json|yaml prints the whole release: values and manifest.
-    for i, arg in enumerate(args):
-        if arg in ("-o", "--output"):
-            value = args[i + 1] if i + 1 < len(args) else ""
-        elif arg.startswith("--output="):
-            value = arg.split("=", 1)[1]
-        elif arg.startswith("-o") and len(arg) > 2:
-            value = arg[2:].lstrip("=")
+    return any(v.lower() != "table" for v in output_values(args))
+
+
+def raw(args):
+    return any(a.startswith("--raw") for a in args)
+
+
+def names_from_files(args):
+    """True if kubectl args name resources from files, which may hold Secrets."""
+    for arg in args:
+        if arg.startswith("--"):
+            flags = [arg.split("=", 1)[0]]
+        elif arg.startswith("-"):
+            flags, _ = short_flags(arg, VALUE_FLAGS["kubectl"])
         else:
             continue
-        if value.lower() != "table":
+        if FILE_FLAGS.intersection(flags):
             return True
     return False
 
@@ -368,9 +392,10 @@ def approved_read(tool, args):
         return False
     if any(a.split("=", 1)[0] in CONNECTION_FLAGS[tool] for a in args):
         return False
+    if any(v.split("=", 1)[0].endswith("file") for v in output_values(args)):
+        return False  # -o go-template-file and the like render a local file
     sub = positional[0]
-    if tool == "kubectl" and (verbose(args) or any(
-            a.startswith("--raw") for a in args)):
+    if tool == "kubectl" and (verbose(args) or raw(args)):
         return False
     if tool == "talosctl" and sub == "get":
         resources = positional[1:2]
@@ -399,21 +424,21 @@ def approved_filter(word, args):
             break
         if arg.startswith("--"):
             name = arg.split("=", 1)[0]
-            if name in forbidden:
+            # GNU tools take any unambiguous prefix of a long option, so
+            # --o is --output. An exact match of a known option wins.
+            if name in forbidden or (name not in value_flags and any(
+                    f.startswith(name) for f in forbidden)):
                 return False
             used.add(name)
             if name in value_flags and "=" not in arg:
                 i += value_flags[name]
         elif arg.startswith("-") and len(arg) > 1 and not arg[1:].isdigit():
-            for k, ch in enumerate(arg[1:], 1):
-                flag = "-" + ch
-                if flag in forbidden:
-                    return False
-                used.add(flag)
-                if flag in value_flags:
-                    if k == len(arg) - 1:
-                        i += value_flags[flag]
-                    break  # the rest of the cluster is the flag's value
+            flags, takes_next = short_flags(arg, value_flags)
+            if forbidden.intersection(flags):
+                return False
+            used.update(flags)
+            if takes_next:
+                i += value_flags[flags[-1]]
         elif not (arg.startswith("-") and arg[1:].isdigit()):  # head -20
             positional.append(arg)
         i += 1
@@ -425,6 +450,20 @@ def approved_filter(word, args):
 
 
 # --- Shared -----------------------------------------------------------------
+
+def short_flags(arg, value_flags):
+    """Split a short-flag cluster such as -Rf into its flags.
+
+    A flag that takes a value ends the cluster, since the rest of it is the
+    value. Also returns whether the value is the next word instead.
+    """
+    flags = []
+    for k, ch in enumerate(arg[1:], 1):
+        flags.append("-" + ch)
+        if flags[-1] in value_flags:
+            return flags, k == len(arg) - 1
+    return flags, False
+
 
 def split_words(text):
     lexer = shlex.shlex(text, posix=True, punctuation_chars=True)

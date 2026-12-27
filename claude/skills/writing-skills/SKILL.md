@@ -72,7 +72,7 @@ Before adding a line, check whether one already covers the failure. If it does, 
 
 ## In the dotfiles repo
 
-- Nothing work-specific: no internal hostnames, work tools, work plugins, or work repos. Those go in machine-local files.
+- The repo is used at home and at work, so nothing specific to either: no internal hostnames, work tools, work plugins, or work repos, and no names, commit hashes, or paths from one project. Write the lesson in general terms. Machine-specific notes go in machine-local files, and project notes go in that project or in Claude's project memory.
 - One directory per skill under `claude/skills/`. `install.sh` links each into `~/.claude/skills/`. Link a skill only after the user has tried it.
 - Rules go in `claude/rules/`, one file each. `install.sh` links each into `~/.claude/rules/`.
 - Edit the files in the repo, not through the links in `~/.claude`.

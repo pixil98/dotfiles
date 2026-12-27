@@ -1,6 +1,6 @@
 ---
 name: refactor-first
-description: Reshapes existing code so a new feature lands as a small, local edit instead of being bolted on as a parallel path, flag, extra parameter, or copy of something that already exists. Use before adding or changing behavior in an existing codebase (a new option, command, field, case, or capability for one kind of thing), when a review finding or fix calls for more handling, or when a change starts spreading across many files, even if the user doesn't mention refactoring. This is the process in any language; for Go, go-architecture says what shape to aim for.
+description: Reshapes existing code so a new feature lands as a small, local edit instead of being bolted on as a parallel path, flag, extra parameter, or copy of something that already exists. Use before adding or changing behavior in an existing codebase (a new option, command, field, case, or capability for one kind of thing), when a review finding or fix calls for more handling, or when a change starts spreading across many files, even if the user doesn't mention refactoring. Also use after any code change, before handing it over, to check similar code elsewhere for overlap. This is the process in any language; for Go, go-architecture says what shape to aim for.
 ---
 
 # Refactor first
@@ -25,6 +25,8 @@ Work these out by reading the code, not by guessing:
 If the plan includes a refactor or crosses packages, show the user these four points in a
 few lines and wait for a go-ahead. Reviewing a short plan costs them far less than
 unpicking a diff built on the wrong shape. If it fits as is, say so in one line and carry on.
+If no one can answer, because you're a subagent or running unattended, state the plan as
+your assumption, carry on, and list it in what you hand back.
 
 If what's in the way would also block the next feature, say it looks architectural and
 propose the target shape instead of a local fix.
@@ -36,6 +38,28 @@ propose the target shape instead of a local fix.
 - Keep the refactor and the feature as separate steps, and separate commits when committing.
 - Say in the change description that the refactor is deliberate, so a reviewer doesn't
   read it as scope creep.
+
+## Before handing it over
+
+After every change, each step of a series included, look at code elsewhere in the repo
+that does the same job or has the same shape as what the change touched or added, tests
+included. Search by name and by shape, and diff likely copies rather than comparing them
+by eye.
+
+- **Significant overlap,** such as one of the signs below, or the same block in several
+  places: propose unifying it as a refactor step of its own, placed before any step that
+  would add another copy, with the go-ahead above when it crosses packages.
+- **Some overlap, but not significant,** such as a line or two alike, or code that looks
+  alike but changes for different reasons: list each, where it is and why it's small. Don't
+  unify it unless the user asks.
+- Report the check in the handover under its own heading, even when it finds nothing.
+
+Then check the test data the change adds, the names of the types, fields, and functions
+its tests declare included. Every name should be obviously fake, like `"foo"` or
+`"test-type"`, never one taken from the project's own data or the words of its domain;
+rename any that isn't. For Go, go-style's tests.md has the rule in full. Report this check
+under its own heading too, beside the overlap check, saying what you renamed or that
+nothing needed it.
 
 ## Signs of a bolt-on
 

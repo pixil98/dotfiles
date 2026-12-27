@@ -53,9 +53,21 @@ The first draft of `investigate` looked fine. Checking it against the sources an
   - With `KUBECONFIG=./kubeconfig`, a `cd` switches clusters.
   - `git bisect run` with a new test fails on every old commit, because the test isn't in them.
   - Two approved reads weren't safe: `helm status -o yaml` prints values and the manifest, and `talosctl health --run-e2e` runs tests (both checked in source).
+- **Probing the finished hook found more** (2026-12-11):
+  - `kubectl get -f k8s/ -o yaml` was approved and prints the live Secrets those manifests name, because the check looked only for the word "secret".
+  - GNU tools take any unambiguous prefix of a long option, so `sort --o=FILE` wrote a file and `sort --compress-prog=sh` ran a program past a forbidden list that named only full options (both checked with coreutils 9.7).
+  - `eval "kubectl delete …"` skipped the ask.
+  - `--raw` was checked three different ways, and `--raw=true` slipped between them.
+  - `-o go-template-file=PATH` renders a local file.
 
 ## Lessons from splitting the Go guidance
 
 - **The same line lived in three places.** After `go.md` and go-architecture were added, refactor-first repeated several of their lines. The docs say Claude may follow either of two conflicting instructions, so each convention got one owner, and the others point to it.
 - **A line I wrote from my own reading pulled against the user's words.** refactor-first said not to add an interface to make room for a future extra. The user's correction had been to make sure the interface is in the right spot. Saved notes mark which parts are the user's words and which are interpretation; only the user's words are safe to turn into a rule.
 - **A rule copied from elsewhere named a tool that isn't installed** (gopls). Check that a tool exists before telling Claude to use it.
+- **go.md and go-architecture disagreed on when an interface is justified, and four files restated where one lives.** At the user's request, interfaces got one file, go-style's `interfaces.md`, and the rest link to it. Its rules come from the interface wording in the user's earlier CLAUDE.md (no interface "until there are multiple implementations or a clear need for one (e.g. testing, decoupling)") and from the user's own refactors in a project written with Claude: interfaces moved to the packages that consume them, and a package that existed only to hold shared interfaces was deleted.
+- **In a codebase written with Claude, the direction of the user's rewrites is the evidence, not the code as it stands.** Code nobody has revisited may be Claude's choice, and isn't evidence either way. Ask before treating it as a convention.
+- **go.md's "prefer one package with several files" line went.** The same project kept one package per responsibility throughout, as go-architecture's layout says. The small package it removed only held interfaces, which `interfaces.md` covers.
+- **Trial reviews of two past commits found the bugs the user later fixed, but both missed existing structure the change built on:** a package that held shared interfaces to dodge an import, and an older interface in the wrong package next to a new one. A line telling go-architecture to report the shape a change works around or repeats was tried and cut: in three retests with the skill loaded, no review caught either one. The reviewers had read `interfaces.md`, which covers both cases, and still didn't apply its "Where" rules to code next to the diff. A general instruction didn't change that, so a fix needs something more concrete.
+- **One review subagent cost about 8% of the user's 5-hour usage window**, measured over three parallel runs. Plan test runs from that figure, and check usage between rounds.
+- **Guidance adapted from elsewhere can carry conventions the user doesn't share.** The user prefers `Id`, since ID is an abbreviation rather than an acronym, but decided on `ID` for Go: Go's Code Review Comments names `ID` explicitly ("also applies to 'ID' when it is short for 'identifier'"), and its linters enforce it. Don't reopen this. A convention a project states still beats the Go files.

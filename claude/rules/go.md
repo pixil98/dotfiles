@@ -18,6 +18,8 @@ that matches the part you're working on, when you get to it. Skip the rest.
 
 When writing or reviewing:
 - errors being created, wrapped, logged or returned: `errors.md`
+- declaring, placing or accepting an interface, or a type assertion:
+  `interfaces.md`
 - a ctx, goroutines, or locks: `concurrency.md`
 - tests: `tests.md`
 
@@ -29,24 +31,16 @@ When writing only, since in a review these mostly produce style nits
   `functions.md`
 - a new file, package or command: `layout.md`
 
-## Types and interfaces
+## Types
 - Getters are `Owner()`, not `GetOwner()`. Setters are `SetOwner()`.
-- No interface per type, and no `IFoo` or `FooInterface`. The package that
-  uses a dependency declares the small interface it needs, once there's a
-  second implementation or a test that needs a fake. Accept interfaces,
-  return concrete types.
 - Make the zero value useful where you can, so `var x T` works without a
   constructor.
 - No `init()` and no package-level mutable state. Pass dependencies in.
-- Type switches count as type assertions. Besides polymorphic JSON config,
-  the comma-ok assertion inside a context-value accessor is fine.
 
 ## Packages and names
 - Package names are one short lowercase word for what's inside, never
   `util`, `common`, `helpers` or `models`. Don't repeat the package in its
   names: `billing.Client`, not `billing.BillingClient`.
-- Prefer one package with several files over several small packages joined
-  by interfaces that have one implementation.
 - Initialisms keep one case: `userID`, `HTTPClient`, `parseURL`.
 - A set of named constants gets its own type: `type Mode string` with
   `const ModeFast Mode = "fast"`.
@@ -79,6 +73,8 @@ When writing only, since in a review these mostly produce style nits
   only to code you're changing unless asked.
 
 ## The project's choices win
+- A convention the project states, in its lint config, CLAUDE.md or docs,
+  beats this file and the go-style files.
 - Use `log/slog`, unless the project already has a logger. Then use that
   one, the way the project's code already uses it.
 - Follow the assertion style and mocks the tests already use. Don't add a
@@ -91,3 +87,10 @@ When writing only, since in a review these mostly produce style nits
   sentences.
 - For a flaky test, run `go test -race -count=50 -run '^TestName$'` on its
   package before and after the fix.
+
+## Checking
+- Use the repo's own targets (`make tidy`, `make lint`, `make build`,
+  `make test`) when it has them. Otherwise run what CI runs
+  (`.github/workflows/`), skipping tools that aren't installed and saying
+  which. With neither: `gofmt -w` on the files you changed, then
+  `go vet ./...`, `go build ./...` and `go test ./...`.

@@ -14,13 +14,11 @@ description: >
 
 # Go Architecture
 
-How a Go codebase is shaped, so it stays idiomatic as it grows. Agents keep
-to whatever path a codebase is already on: a clear structure gets extended
-cleanly, and a muddled one gets more muddled. Getting the shape right is what
-keeps AI-written code from piling up as technical debt.
+How a Go codebase is shaped, so it stays idiomatic as it grows.
 
-`go-style` covers lines: naming, errors, tests, control flow. This covers the
-shape those lines sit in. Use both.
+For lines (naming, errors, tests, control flow), read the go-style files in
+`~/.claude/skills/go-style/` that `~/.claude/rules/go.md` lists for the part
+you're working on. This covers the shape those lines sit in.
 
 ## Using this skill
 
@@ -57,7 +55,7 @@ internal/<adapter>/        one subpackage per external system it wraps
 - **The core is the `internal` package:** domain types and the contracts
   several packages agree on. It's usually divided into subpackages by
   responsibility; a small module can keep everything in `internal`.
-  Libraries keep the flat layout from `go-style`.
+  Libraries keep the flat layout in go-style's `layout.md`.
 - **One package per responsibility, named for what it provides:** `billing`,
   `dispatch`, `objectstore`. You should be able to say what a package is for
   in one sentence.
@@ -72,26 +70,13 @@ internal/<adapter>/        one subpackage per external system it wraps
 - **An external library appears in exactly one adapter package.** A cloud
   SDK, for example, is only imported by the adapter that wraps it.
 - **No cycles.** If two packages need each other, what they share is a
-  contract, and it belongs in the core.
-- **A feature goes through an interface, not an adapter's types.** The
-  exception is two halves that only ever run together, separated for clarity
-  rather than substitution, such as a feature that only ever runs on one
-  specific runtime and uses that runtime's options directly. Say so in the
-  package doc.
+  contract. The interfaces file below says where it lives.
 
 ### Interfaces
 
-- **Two tiers.** Contracts several packages share live in the core (such as
-  `Job`, `Store`, or `Stopper`). Everything else is declared small, by the
-  package that uses it (`billing.Fetcher`, `billing.Mapper`).
-- **The consumer owns the interface.** Declaring the same two-method interface
-  in two packages is better than a shared dependency created just to hold it.
-- **Accept interfaces, return concrete types:**
-  `NewFetcher(mapper Mapper, store Store, …) (*Fetcher, error)`.
-- **Small, and composed when a consumer needs more:** `ReadWriter` embeds
-  `Reader` and `Writer`.
-- **Every interface has a reason:** an external system, a second real
-  implementation, or a fake in tests.
+When an interface is worth declaring, where it lives, and its shape are in
+`~/.claude/skills/go-style/interfaces.md`. Read it before adding or moving
+one, and when reviewing a change that does.
 
 ### Wiring and config
 
@@ -104,8 +89,8 @@ internal/<adapter>/        one subpackage per external system it wraps
 - **Modes choose implementations once, at unmarshal** (a `Config.UnmarshalJSON`
   that picks the implementation from a `mode` field).
 - **Dependencies are passed in, never fetched:** required ones as constructor
-  parameters, optional settings as functional options (`go-style` has the
-  mechanics).
+  parameters, optional settings as functional options (go-style's
+  `functions.md` has the mechanics).
 
 ### Lifecycle and concurrency
 
@@ -162,17 +147,11 @@ it. Check new code against these before writing it, and review against them.
 | A package whose purpose takes more than a sentence | Two responsibilities change for different reasons, and each drags the other along | Split it along the responsibilities |
 | The core importing a feature or adapter | Every change to the edges ripples into the center | Move the shared contract into the core; let the edge depend on it |
 | An external library imported outside its adapter | Its types and failure modes spread through the code, and replacing or faking it gets harder | Wrap it in one adapter package and use that |
-| A cycle avoided with a callback registered at runtime, or an interface placed only to dodge an import | The cycle is still there, just hidden | Find the shared contract and put it in the core |
+| A cycle avoided with a callback registered at runtime, or an interface placed only to dodge an import | The cycle is still there, just hidden | Find the shared contract; the interfaces file says where it lives |
 
 ### Interfaces
 
-| Smell | Why it hurts | Instead |
-|---|---|---|
-| An interface with one implementation and no fake, "in case we swap it" | Indirection with nothing on the other side | Use the concrete type until something varies |
-| An interface declared next to its implementation, for consumers to import | The provider dictates what every consumer depends on | Let each consumer declare what it uses |
-| An interface copying a whole SDK client | Consumers depend on far more than they use, and fakes become huge | Declare the two or three methods the consumer calls |
-| A constructor returning an interface | Callers lose the concrete type's methods, and the type can't grow | Return the concrete type |
-| A type assertion or type switch to reach past an interface | The interface doesn't fit what the code needs, and every new implementation can break it | Fix the interface, or split it |
+Check interfaces against `~/.claude/skills/go-style/interfaces.md`.
 
 ### Wiring and config
 

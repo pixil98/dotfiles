@@ -6,7 +6,7 @@ description: >
     and other small mechanical cleanups that come up again and again in code
     review. Apply confident fixes directly; commit at the end.
 disable-model-invocation: true
-allowed-tools: Bash(make build) Bash(make test) Bash(make tidy) Bash(make lint) Bash(git add:*) Bash(git commit:*) Bash(git diff:*) Bash(git status:*)
+allowed-tools: Bash(make build) Bash(make test) Bash(make tidy) Bash(make lint) Bash(gofmt *) Bash(go build *) Bash(go vet *) Bash(go test *) Bash(git add:*) Bash(git commit:*) Bash(git diff:*) Bash(git status:*) Bash(git merge-base:*) Bash(git ls-files:*)
 ---
 
 # Go Style Code Skill
@@ -26,30 +26,42 @@ interactively. Never stop to ask the user a question:
 
 - If a rule is uncertain, leave the `// TODO(go-style):` marker described
   below, or skip it. Do not ask.
-- If a `make` target is missing or fails for reasons unrelated to your edits,
-  note it in the commit body (or final summary) and continue.
-- The commands this skill needs are `make tidy`, `make lint`,
-  `make build`, `make test`, `git diff`, `git status`, `git add`, and
-  `git commit`.
-- **Committing may be owned by the caller.** If the invoking harness or
-  instructions say it handles commits, skip the commit steps below and leave
-  the changes in the working tree, keeping the same separation (formatter,
-  linter, LLM-selected) where the caller allows.
+- If the repo has no `make` target for a step, use the commands under
+  "Checking" in `~/.claude/rules/go.md`. If a command fails for reasons
+  unrelated to your edits, note it in the commit body (or final summary) and
+  continue.
+- **Commit only when all of these hold**, and otherwise leave every change in
+  the working tree and list them in the final summary:
+  - The invoking harness or instructions don't say they handle commits.
+  - HEAD isn't the default branch.
+  - None of the in-scope files had uncommitted changes when you started
+    (`git status --porcelain -- <files>` was empty). Otherwise staging them
+    would commit the user's own work along with yours.
+
+  The steps below say "if committing" where this applies.
 
 When invoked:
 
-1. **Identify the in-scope files.** Use `git diff --name-only` to find files
-   the user has changed. Only touch those plus their adjacent `_test.go`,
-   `doc.go`, and same-package siblings. Do not rewrite unchanged files; this
-   skill shouldn't churn legacy code.
+1. **Identify the in-scope files.** Find every file changed on this branch,
+   committed or not:
+   ```bash
+   git merge-base HEAD origin/HEAD    # prints BASE
+   git diff --name-only BASE
+   git ls-files --others --exclude-standard
+   ```
+   Use `HEAD` as BASE when there's no `origin/HEAD`. Plain
+   `git diff --name-only` misses staged, committed, and new files. Only touch
+   the files found, plus their adjacent `_test.go`, `doc.go`, and
+   same-package siblings. Do not rewrite unchanged files; this skill
+   shouldn't churn legacy code.
 2. **Run the formatter first.** `make tidy` (usually `gofumpt` and
-   `goimports`). Do NOT replicate what these tools already do. Commit any
-   formatter changes before continuing so this deterministic output can be
-   reviewed separately.
+   `goimports`). Do NOT replicate what these tools already do. If committing,
+   commit any formatter changes before continuing so this deterministic
+   output can be reviewed separately.
 3. **Run the linters.** `make lint` surfaces issues
    golangci-lint already catches (unused vars, `errcheck`, `revive`, etc.).
-   Resolve them rather than `//nolint`-ing them, then commit those fixes
-   separately from changes selected using LLM judgment.
+   Resolve them rather than `//nolint`-ing them. If committing, commit those
+   fixes separately from changes selected using LLM judgment.
 4. **Apply the style rules directly.** Read the [topic files](#topic-files)
    that apply to the files in scope. For each rule that is mechanical and
    unambiguous, edit the code in place. See
@@ -61,7 +73,7 @@ When invoked:
    relevant rule.
 6. **Validate the result.** Run `make tidy`, `make build`, and `make test`,
    then run `make lint` to catch any remaining lint issues.
-7. **Commit the LLM-selected changes.** Use `Apply Go style` as the subject and
+7. **If committing, commit the LLM-selected changes.** Use `Apply Go style` as the subject and
    include a body that summarizes each change and why it was appropriate:
    ```bash
    git add -- <files-you-touched>
@@ -140,6 +152,7 @@ The rules are in these files. Read the ones that apply to the files in scope.
 - [naming.md](naming.md): packages, files, constants, variables, receivers, fields, functions, what to export
 - [errors.md](errors.md): constructing, wrapping and handling errors; logging
 - [functions.md](functions.md): receivers, functional options, parameter order, size, `Validate`
+- [interfaces.md](interfaces.md): when to declare one, where it lives, its shape, type assertions
 - [concurrency.md](concurrency.md): `context.Context`, locks, atomics, goroutines
 - [tests.md](tests.md): table-driven tests, test names, other test idioms
 - [syntax.md](syntax.md): modern syntax, line of sight, string emptiness, numeric types, dead code
