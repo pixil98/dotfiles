@@ -29,7 +29,7 @@ Decide what the change will be, and where it lives, before any code exists. A bo
 
 Read the code, not just the findings, and work these out:
 
-1. **What already nearly does this.** Name the existing types, functions or paths the change resembles.
+1. **What already nearly does this.** Name the existing types, functions or paths the change resembles, in the project and in the libraries it already uses. Read how those libraries are meant to be used: a helper there often does the job with less code than one written here.
 2. **Where the change should live.** The one-place edit you'd make if the code were shaped for it. Say which package and file, and where in the file, as `${CLAUDE_PLUGIN_ROOT}/references/files.md` says. For Go, check it against `${CLAUDE_PLUGIN_ROOT}/references/go-smells.md`.
 3. **What's in the way.** Which signs in `${CLAUDE_PLUGIN_ROOT}/references/bolt-ons.md` the straightforward version would produce. For Go, also which smells in go-smells.md: how it's wired, started and stopped, and tested, as well as where it lives.
 4. **If what's in the way would also block the next change,** say it looks architectural, and propose the target shape instead of a local fix. If the project has a roadmap or TODO, check the next few items against it.

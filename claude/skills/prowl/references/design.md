@@ -13,7 +13,8 @@ A design says what a change will be, before any code is written, in a shape `pro
   symptom can't happen through the same mechanism anywhere.
 
 ## Where it goes
-- Nearly does this: <existing types, functions or paths the change resembles>.
+- Nearly does this: <existing types, functions or paths the change resembles,
+  in the project or in a library it already uses>.
 - Lives in: <the one-place edit, if the code were shaped for it: package,
   file, and where in the file>.
 - In the way: <the signs from bolt-ons.md the straightforward version would
