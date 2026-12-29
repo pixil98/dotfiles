@@ -23,8 +23,9 @@ Every worker's prompt opens with the coordinator's template: [prompt.md](${CLAUD
   and it's thrown away afterwards. Work only there.
 - In the snapshot you may build, run tests and try edits, such as adding a
   test or breaking a line to see which test fails. You don't need to undo
-  them. If a finding rests on an experiment, say what you ran and what
-  happened.
+  them. To set an edit aside or bring a file back, use git in the snapshot
+  (git diff, git stash, git checkout -- <file>), never a copy outside it.
+  If a finding rests on an experiment, say what you ran and what happened.
 - Outside the snapshot, change nothing, apart from a report file your
   prompt names. Don't touch <the user's checkout>:
   it may hold work in progress. Don't create or move branches or tags,
@@ -46,4 +47,5 @@ Launch each worker as a general-purpose subagent, in the background, with its fi
   - A change left there is a worker's experiment.
   - If a finding relies on it, keep the diff as that finding's evidence.
 - **Remove each one you made,** by its path: `git worktree remove --force <dir>`. `--force` is needed because experiments leave snapshots changed.
+- **Say what you checked for leftovers,** such as each snapshot's status, rather than that nothing was left.
 - **Run nothing else on the repository.** Other sessions may have worktrees and work in it. So no `git worktree prune`, `gc` or `fetch`, and leave other snapshots alone, even ones that look abandoned.
