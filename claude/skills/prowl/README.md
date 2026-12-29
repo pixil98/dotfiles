@@ -9,9 +9,13 @@ It's self-contained. It copies what it needs instead of calling personal skills,
 | Skill | What it does | Calls |
 |---|---|---|
 | `smells` | Reviews a change, branch, PR or codebase for code smells, and hands back a checked report and a plan | simplify, run in the main session with its four subagents, and `sniff` in one subagent |
-| `sniff` | prowl's own smell check: bolt-ons, overlap, and Go placement. It changes nothing outside its snapshot. | nothing |
+| `sniff` | prowl's own smell check: bolt-ons, overlap, Go placement, and how code is split into files. It changes nothing outside its snapshot. | nothing |
+| `investigate` | Works out the root cause or causes behind something it's told, treating all of it as claims, and hands back an account backed by evidence | `hunt`, one subagent per request |
+| `hunt` | Answers one investigation request: reproduce, trace, what changed, or test one hypothesis. It changes nothing outside its snapshot. | nothing |
 
-Planned: `deliver`, which routes a request through investigation, design, steps and review, and `investigate`, which works out which investigation requests to make.
+`references/workers.md` is shared: how `smells` and `investigate` set up, launch and clean up after their workers, each with its own throwaway copy of the code, and the lines every worker is told, which `sniff` and `hunt` follow.
+
+Planned: `deliver`, which routes a request through investigation, design, steps and review.
 
 ## Copies
 
@@ -22,6 +26,7 @@ Each copy can drift from its source. When the source changes, or prowl's copy do
 | `skills/sniff/SKILL.md`, the bolt-ons and overlap sections | refactor-first: "Signs of a bolt-on", "Before handing it over" and "Don't overcorrect" | 2026-12-28 |
 | `skills/sniff/go-placement.md` | go-architecture's principles and code smells, plus go-style's `interfaces.md`, with two smells added. "Files within a package" draws on go-style's `naming.md` (files) and `functions.md` (declaration order), and on Google's Go style guide ("Package size"). | 2026-12-28 |
 | `skills/smells/prompt.md` and `report.md` | the prompts and report from a whole-branch review run on 2026-12-26 | 2026-12-28 |
+| `skills/investigate/` and `skills/hunt/` | an investigate skill: everything is a claim, sorting a report, what to establish, when to stop, the gotchas, and the report. Its parts for running clusters were left out. | 2026-12-29 |
 
 ## Trying it and installing it
 
