@@ -30,6 +30,7 @@ prowl:smells gives you a scope: its kind, what's under review, the base, and how
 
 - **For new code or an MR,** each angle starts from what the change adds or alters. It reaches out to what the change repeats, what it fits into, and the files it touches. A problem there that's older than the change is still reported, marked older.
 - **For a whole branch or tree,** each angle covers all of it, and nothing is marked older.
+- **In a light review,** which your prompt says, keep to the diff under review and the code it calls or is called by. Don't go looking for older problems, though one you see is still reported, marked older. Run an experiment only when reading can't settle a finding.
 
 ## 1. Bolt-ons
 

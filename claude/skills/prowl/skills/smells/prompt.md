@@ -16,6 +16,7 @@ This is a review: report findings, and fix nothing.
 - Under review: <the diff, as a command to show it, or the paths in and
   out>. Base: <the commit or branch it's measured against, or none>.
   Sizes, non-test/test lines: <per package>.
+- Review: <full, or light when sniff runs alone>.
 - <Keep the one line below that fits the kind.>
 - Older code: what the change touches but doesn't alter is context. Report
   a problem you find there, marked "older", and leave what to do about it
