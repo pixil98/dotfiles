@@ -34,7 +34,7 @@ Each copy can drift from its source. When the source changes, or prowl's copy do
 
 | prowl file | Copied from | On |
 |---|---|---|
-| `references/bolt-ons.md` and `overlap.md` | refactor-first: "Signs of a bolt-on", "Before handing it over" and "Don't overcorrect" | 2026-12-28 |
+| `references/bolt-ons.md` and `overlap.md` | refactor-first: "Signs of a bolt-on", "Before handing it over" and "Don't overcorrect", plus a line added 2026-12-29 on keeping code for a need nothing asks for | 2026-12-28 |
 | `references/go-smells.md` and `files.md` (named go-placement.md until 2026-12-29, when the smells and principles first left out were added) | go-architecture's principles and code smells, plus go-style's `interfaces.md`, with two smells added. "Files within a package" draws on go-style's `naming.md` (files) and `functions.md` (declaration order), and on Google's Go style guide ("Package size"). | 2026-12-28 |
 | `references/findings.md`, labels and decorations | [Conventional Comments](https://conventionalcomments.org/) (CC BY 3.0), trimmed to the labels that fit a finding, with when a finding is blocking added | 2026-12-29 |
 | `skills/smells/prompt.md` and `report.md` | the prompts and report from a whole-branch review run on 2026-12-26 | 2026-12-28 |

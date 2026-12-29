@@ -65,7 +65,7 @@ For a light review, do step 1 only.
 
 ## 3. Check, merge and plan
 
-1. **Read each reviewer's report from its file,** not from its final message, which is only a summary. Merge findings that point at the same mechanism, across all the reports. Several reviewers finding the same thing is expected, and Found by shows how many did. Findings are in the shape [findings.md](${CLAUDE_PLUGIN_ROOT}/references/findings.md) gives.
+1. **Read each reviewer's report from its file,** not from its final message, which is only a summary. Merge findings that point at the same mechanism, across all the reports. Several reviewers finding the same thing is expected, and Found by shows how many did. When they see the same lines differently, the merged finding takes the strongest case any of them made, with that reviewer's label and framing, if it holds up when you check it. One reviewer showing that a fix removes state or code outweighs others calling it style. Findings are in the shape [findings.md](${CLAUDE_PLUGIN_ROOT}/references/findings.md) gives.
 2. **Check each finding before it goes in.** Open the lines and grep the callers, then mark it ✓. Confirm its label and decoration by the rules in findings.md, and fix them if the reviewer's don't fit.
    - Reviewers are usually right about where something is.
    - They're less reliable about counts, and about "nothing else calls this".
@@ -74,7 +74,7 @@ For a light review, do step 1 only.
    - **Bugs:** findings of kind bug.
    - **Cleanups:** smells not marked older.
    - **Older problems:** for new code or an MR, findings marked older, which stay apart from the change's own cleanups.
-   - **Decisions:** every `question` finding, and anywhere else the right fix depends on what the user wants. Give the options, what each one costs, and your lean.
+   - **Decisions:** every `question` finding, and anywhere else the right fix depends on what the user wants. Give the options, what each one costs, and your lean. Weigh each fix by what it removes, not by whether reviewers agree on how to do it: reviewers suggesting different fixes doesn't make the problem a matter of taste.
 4. **Order the plan.**
    - Blocking findings come first, then the refactors that unblock other steps, then if-minor, then the rest, in the order findings.md gives. Moves between packages go last, since they churn imports.
    - Each step is one reviewable commit.

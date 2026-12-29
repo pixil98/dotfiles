@@ -19,4 +19,4 @@ The fix for each is a reshape that comes first. Name it, and what it touches.
 
 ## Don't overcorrect
 
-Reshaping isn't speculating. Code nobody calls yet is the usual overcorrection, so don't build ahead of a need. Reshape whatever a real change needs, however many files that is, and point out unrelated smells instead of fixing them.
+Reshaping isn't speculating. Code nobody calls yet is the usual overcorrection, so don't build ahead of a need. Reshape whatever a real change needs, however many files that is, and point out unrelated smells instead of fixing them. The same holds the other way: a need nothing asks for yet is no reason to keep code either, such as a flag kept for a case that might come someday.
