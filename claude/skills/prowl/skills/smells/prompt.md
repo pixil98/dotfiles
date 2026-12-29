@@ -34,8 +34,8 @@ Your final message is the report, so don't write it to a file. Write each
 finding in the shape below, most important first, with a suggested fix
 and a size.
 
-<the "Marks", "The shape", "Which fields" and "Kinds" sections of
-findings.md>
+<the "Marks", "The shape", "Which fields", "Labels and decorations" and
+"Kinds" sections of findings.md>
 
 End with a short list of what you checked and found fine. Before saying
 nothing else calls something, grep for it.

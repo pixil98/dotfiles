@@ -8,7 +8,7 @@ Write for someone who will read it once, decide, and then work through it a step
    - **Marks:** findings are in the shape `${CLAUDE_PLUGIN_ROOT}/references/findings.md` gives, numbered F1, F2 and so on through the whole report. ✓ marks a claim you checked yourself. Everything else is what a reviewer reported.
 2. **Top line.** Three to six bullets:
    - whether the overall shape is sound
-   - the bugs
+   - the bugs, and how many findings are blocking
    - the themes the cleanups fall into
    - whether the next planned work would land cleanly
 3. **Fix first.** The bug findings. Their Cost says how each fails and who can trigger it.

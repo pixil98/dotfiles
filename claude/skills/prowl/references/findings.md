@@ -14,7 +14,7 @@ A coordinator adds ✓ to a claim it checked itself. A claim without ✓ is what
 ## The shape
 
 ```
-### F<n>. <the problem, in one line>
+### F<n>. <label> (<decoration>): <the problem, in one line>
 - Kind: <bug | smell>, plus "older" when it predates the change under review.
 - Where: <file:line, every site>.
 - Cause: <how it happens, one link per line, down to the underlying cause>.
@@ -31,6 +31,7 @@ A coordinator adds ✓ to a claim it checked itself. A claim without ✓ is what
 
 | Field | When |
 |---|---|
+| Label and decoration | always, in the title line |
 | Kind, Where, Cost | always |
 | Cause | always for a bug. For a smell, when how it got this way matters to the fix. |
 | Reach | when the same mechanism could be in more than one place |
@@ -41,6 +42,40 @@ A coordinator adds ✓ to a claim it checked itself. A claim without ✓ is what
 
 Leave out a field that doesn't apply, rather than writing "none".
 
+## Labels and decorations
+
+A finding's title starts with one label and one decoration, as a comment does in [Conventional Comments](https://conventionalcomments.org/): `<label> (<decoration>): <subject>`. These are the only ones prowl uses, so every finding reads the same way.
+
+| Label | Means | Use it for |
+|---|---|---|
+| `issue` | a specific problem with the code under review | a bug, or a smell that's a real problem |
+| `suggestion` | an improvement to the code | a smell where the code works, but a better shape is clear |
+| `todo` | a small change that has to be made | a stale doc line, a missing test, a typo |
+| `chore` | a mechanical task the project's process or tools call for | moving to the newer way of doing something, such as a newer standard-library API or what a `go fix` modernizer suggests |
+| `nitpick` | a trivial request, a matter of preference | style a reader could reasonably disagree with |
+| `question` | a possible concern you're not sure matters | anything whose answer depends on what the user wants, or that you couldn't settle |
+
+The site's optional labels fold into these: typo into `todo`, polish into `suggestion`, and quibble into `nitpick`. Praise, thought and note aren't findings.
+
+| Decoration | Means |
+|---|---|
+| `blocking` | the change shouldn't be accepted until this is resolved |
+| `if-minor` | resolve it in this change if the fix turns out to be small |
+| `non-blocking` | it shouldn't hold up the change |
+
+### When a finding is blocking
+
+A worker proposes the decoration, and the coordinator confirms it when it checks the finding. For a whole branch or tree, read "the change" as all the code under review.
+
+- **blocking:** a bug in what the change adds or alters, an investigation's root cause, or a smell the change introduces where the better shape is clear. That smell works today, but the next change would build on it.
+- **if-minor:** something in the change whose fix is small and doesn't widen the change.
+- **non-blocking:** anything marked older, every nitpick, and an improvement to code the change didn't make worse.
+- **A question's decoration** says whether it would block if the concern turns out to be real. The coordinator turns every question into a decision for the user.
+
+### Order
+
+Most important first: blocking, then if-minor, then non-blocking. Within each, bugs come before smells, then the higher Cost, then the smaller Size.
+
 ## Kinds
 
 - **bug:** the code behaves wrongly, or a doc says something false about it.
@@ -49,4 +84,4 @@ Leave out a field that doesn't apply, rather than writing "none".
 
 ## Numbers
 
-A worker numbers its own findings F1, F2 and so on, most important first. A coordinator renumbers them in its own report, keeping the workers' numbers in Found by. The report's numbers are the ones `design` and a plan refer to.
+A worker numbers its own findings F1, F2 and so on, in the order above. A coordinator renumbers them in its own report, keeping the workers' numbers in Found by. The report's numbers are the ones `design` and a plan refer to.

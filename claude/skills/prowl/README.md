@@ -33,6 +33,7 @@ Each copy can drift from its source. When the source changes, or prowl's copy do
 |---|---|---|
 | `references/bolt-ons.md` and `overlap.md` | refactor-first: "Signs of a bolt-on", "Before handing it over" and "Don't overcorrect" | 2026-12-28 |
 | `references/go-smells.md` and `files.md` (named go-placement.md until 2026-12-29, when the smells and principles first left out were added) | go-architecture's principles and code smells, plus go-style's `interfaces.md`, with two smells added. "Files within a package" draws on go-style's `naming.md` (files) and `functions.md` (declaration order), and on Google's Go style guide ("Package size"). | 2026-12-28 |
+| `references/findings.md`, labels and decorations | [Conventional Comments](https://conventionalcomments.org/) (CC BY 3.0), trimmed to the labels that fit a finding, with when a finding is blocking added | 2026-12-29 |
 | `skills/smells/prompt.md` and `report.md` | the prompts and report from a whole-branch review run on 2026-12-26 | 2026-12-28 |
 | `skills/design/` and `references/design.md` | refactor-first: "Before writing code", the gate, and "Refactor, then the feature" | 2026-12-29 |
 | `skills/build/` | refactor-first: "Refactor, then the feature" and the test-data check from "Before handing it over". Breaking a change on purpose and the handover headings come from reviewed step-by-step work. | 2026-12-29 |
