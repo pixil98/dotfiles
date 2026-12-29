@@ -1,5 +1,5 @@
 {
   "name": "prowl",
   "version": "0.1.0",
-  "description": "Skills that carry code changes through investigation, design, building and review. investigate finds the root cause behind a report by sending each question to its own subagent; smells reviews code by running simplify's reviewers and prowl's own check side by side; design turns their findings, or a request, into a design; and build carries a design out a step at a time."
+  "description": "Skills that carry code changes through investigation, design, building and review. investigate finds the root cause behind a report by sending each question to its own subagent; smells reviews code by running simplify's reviewers and prowl's own check side by side; design turns their findings, or a request, into a design; build carries a design out a step at a time; and deliver, or the prowler agent unattended, strings them together until no blocking finding is left."
 }

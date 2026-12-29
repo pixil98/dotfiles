@@ -14,6 +14,9 @@ It's self-contained. It copies what it needs instead of calling personal skills,
 | `hunt` | Answers one investigation request: reproduce, trace, what changed, or test one hypothesis. It changes nothing outside its snapshot. | nothing |
 | `design` | Designs a change from findings or a request, before any code: where it lives, what's in the way, and the steps, each with how it will be shown to work | nothing |
 | `build` | Carries out a design a step at a time, proving each step and checking it for overlap and test data before handing it over | nothing |
+| `deliver` | Carries a bug report or feature request through investigate, design, build and smells, weighs each finding, and loops until no blocking finding it accepts is left. It keeps the branch's history in logical chunks. | `investigate`, `design`, `build` and `smells`, in turn |
+
+The `prowler` agent (`agents/prowler.md`) runs `deliver` unattended, with the stages' skills preloaded. Launch it as the `prowl:prowler` subagent type with the request. It hands back a branch and a report.
 
 The skills can be chained in different ways: `investigate` or `smells` produce findings, `design` turns findings into a design, and `build` carries out a design. `references/findings.md` and `references/design.md` are the shapes passed between them, so a design you write yourself works with `build` too.
 
@@ -21,11 +24,9 @@ The skills can be chained in different ways: `investigate` or `smells` produce f
 
 `references/bolt-ons.md`, `overlap.md`, `files.md` and `go-smells.md` are the catalogs of what good code looks like. `sniff` reviews against them, `design` plans against them, and `build` checks each step for overlap.
 
-`references/decisions.md` says how every stage raises a decision rather than making it, and who decides: the user when they're there, or else the skill that called it.
+`references/decisions.md` says how every stage raises a decision rather than making it, and who decides: the user when they're there, or else the skill that called it, such as `deliver`.
 
 `references/findings.md` is shared too: the one shape every worker and both coordinators write a finding in, and the marks that say how each claim is known.
-
-Planned: `deliver`, which routes a request through investigation, design, building and review.
 
 ## Copies
 
