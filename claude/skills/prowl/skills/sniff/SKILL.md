@@ -33,53 +33,22 @@ prowl:smells gives you a scope: its kind, what's under review, the base, and how
 
 ## 1. Bolt-ons
 
-A bolt-on works today, but it was added beside the existing shape instead of fitting into it, so the next change costs more. Each of these signs has happened before:
+Check against the signs in `${CLAUDE_PLUGIN_ROOT}/references/bolt-ons.md`. For each one you find, name the reshape that should have come first, and what it touches.
 
-- **A parameter most callers pass as a zero value,** such as `time.Time{}`, `nil` or `""`. The signature serves one caller.
-- **A second interface, type or code path that differs only in policy.** It should be one shape, with the policy as data.
-- **A sibling that needed as much work again** to get a capability another kind of thing already has. The first version was built too narrowly.
-- **A block copied a third time,** or something reimplemented that already exists elsewhere in the repo.
-- **A half-adopted abstraction:** a new type or helper, while old call paths still do it the old way.
-- **A value or error threaded through several layers** for a temporary or impossible case.
-- **A second fix on the same workaround,** especially around a library whose standard way would delete code.
-- **Capability added without a seam,** such as hardening, retries or cleanup, where it could have been one more implementation behind an existing interface.
-
-For each one you find, name the reshape that should have come first, and what it touches.
-
-If the project has a roadmap or TODO, take its next five to eight items. Say where each would land in today's code: as a small local edit, or bolted on. For a bolt-on, name the reshape that should come first, and which items it unblocks.
-
-Don't overcorrect. Code nobody calls yet is the usual overcorrection, so don't propose building ahead of a need. Propose reshaping only what a real change needs.
+If the project has a roadmap or TODO, take its next five to eight items. Say where each would land in today's code: as a small local edit, or bolted on. For a bolt-on, name the reshape that should come first, and which items it unblocks. Propose only reshapes those items need, as the "Don't overcorrect" section of bolt-ons.md says.
 
 ## 2. Overlap
 
-Find code elsewhere that does the same job, or has the same shape, as what's under review, tests included. Search by name and by shape, and diff likely copies rather than comparing them by eye.
-
-- **Significant:** one of the signs above, the same block in several places, or the same data held in two structures, such as a map beside a slice. Propose one shared piece, and say where it should live.
-- **Small:** a line or two alike, or code that looks alike but changes for different reasons. List it, and say why it's small.
+Check what's under review for overlap, as `${CLAUDE_PLUGIN_ROOT}/references/overlap.md` says.
 
 ## 3. Placement
 
-- **For Go,** read [go-placement.md](go-placement.md) and check against its smells. Map the imports with `go list -f '{{.ImportPath}}: {{join .Imports " "}}' ./...`, filtered to the module.
+- **For Go,** read `${CLAUDE_PLUGIN_ROOT}/references/go-placement.md` and check against its smells. Map the imports with `go list -f '{{.ImportPath}}: {{join .Imports " "}}' ./...`, filtered to the module.
 - **For another language,** use that language's conventions for module layout and naming, and say which ones you used.
 
 ## 4. Files
 
-Check how code is split into files, and how each file is laid out. For new code or an MR, look at every file the change touches, and at the files in the same package that hold what those files use. For a whole branch or tree, look at every file. Start by listing each file's top-level declarations in order. For Go, use `grep -n '^type \|^func \|^var \|^const ' <file>`.
-
-**How the code is split into files:**
-- **A file's name tells a reader what's in it.** Something other files use, sitting in a file named for something else, moves to a file named for it, and its tests move with it.
-- **A rule or helper sits beside what it serves.**
-- **A file is focused enough** that a reader can tell which file holds something, and small enough to find it once there.
-  - One file holding two concerns that change for different reasons should be split.
-  - A file of thousands of lines, or many tiny files for one concern, should be regrouped.
-- **Tests mirror their subject.** A test sits in the test file that matches the file holding what it tests.
-
-**How each file is laid out:**
-- **A file opens with its main type or entry point.** What serves it follows: its methods, then construction details.
-- **A type's methods stay together,** and its constructor sits next to it.
-- **Related declarations are adjacent.** One concern isn't interleaved with another.
-
-Don't flag a file just for holding several types: they belong together if they change together. For Go, [go-placement.md](go-placement.md) has these as smells, under "Files within a package".
+Check how code is split into files, and how each file is laid out, against `${CLAUDE_PLUGIN_ROOT}/references/files.md`. For new code or an MR, look at every file the change touches, and at the files in the same package that hold what those files use. For a whole branch or tree, look at every file. Start by listing each file's top-level declarations in order. For Go, use `grep -n '^type \|^func \|^var \|^const ' <file>`.
 
 ## Report
 
