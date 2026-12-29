@@ -59,16 +59,11 @@ Answer the one request you were given, with evidence, and hand it back. You answ
 
 Your final message is the report, so don't write it to a file. Keep it short, and point at evidence: `file:line`, or the command plus the lines of output that matter.
 
-Mark each finding with how you know it:
-- **reproduced:** a test or command you ran shows it
-- **read:** you saw it in the code or config
-- **inferred:** you concluded it. Say what would confirm it.
-
-Then:
+Mark each claim reproduced, read or inferred, as the Marks section of `${CLAUDE_PLUGIN_ROOT}/references/findings.md` says. Then:
 
 1. **The answer,** in a line or two.
 2. **Evidence,** one link per line, each marked.
 3. **Ruled out,** and how.
 4. **Experiments left in your snapshot:** what each one is, and what it showed.
 5. **Open questions.**
-6. **Other findings.**
+6. **Other findings,** each in the shape `${CLAUDE_PLUGIN_ROOT}/references/findings.md` gives, without a suggested fix.

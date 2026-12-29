@@ -30,14 +30,13 @@ before something calls it; test data uses obviously fake names. Also
 anything they've said not to flag, such as a rename they've put off.>
 
 ## Report
-Your final message is the report, so don't write it to a file. Number each
-finding, most important first, and give:
-- where: file:line, or every site if there are several
-- what: one line
-- the cost: what is duplicated, wasted or harder to change, and how often
-  that matters
-- the fix: the existing helper, the simpler form, or the reshape
-- confidence (high/medium/low) and size (S/M/L)
+Your final message is the report, so don't write it to a file. Write each
+finding in the shape below, most important first, with a suggested fix
+and a size.
+
+<the "Marks", "The shape", "Which fields" and "Kinds" sections of
+findings.md>
+
 End with a short list of what you checked and found fine. Before saying
 nothing else calls something, grep for it.
 ```

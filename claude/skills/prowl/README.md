@@ -15,6 +15,8 @@ It's self-contained. It copies what it needs instead of calling personal skills,
 
 `references/workers.md` is shared: how `smells` and `investigate` set up, launch and clean up after their workers, each with its own throwaway copy of the code, and the lines every worker is told, which `sniff` and `hunt` follow.
 
+`references/findings.md` is shared too: the one shape every worker and both coordinators write a finding in, and the marks that say how each claim is known.
+
 Planned: `deliver`, which routes a request through investigation, design, steps and review.
 
 ## Copies

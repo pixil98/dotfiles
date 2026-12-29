@@ -83,13 +83,10 @@ Don't flag a file just for holding several types: they belong together if they c
 
 ## Report
 
-Your final message is the report, so don't write it to a file. Number each finding, most important first, and give:
+Your final message is the report, so don't write it to a file. Write each finding in the shape `${CLAUDE_PLUGIN_ROOT}/references/findings.md` gives, most important first, with a suggested fix and a size. Your prompt includes that shape. Also:
 
-- **Where:** `file:line`, or every site if there are several.
-- **What:** one line, and which angle found it: bolt-on, overlap, roadmap, placement or files.
-- **The cost:** what is duplicated or harder to change, and how often that matters.
-- **The fix:** the reshape, the shared piece and its home, or where the code should live: which package, which file, and where in the file.
-- **Confidence and size:** high, medium or low, and S, M or L.
-- **Older:** say so if it predates the change. This applies only to new code or an MR.
+- **Name the angle that found it** at the end of its title line: bolt-on, overlap, roadmap, placement or files.
+- **The suggested fix says where the code should live:** which package, which file, and where in the file.
+- **Mark it older** only for new code or an MR.
 
 End with a short list of what you checked and found fine, so the reader knows what you covered.

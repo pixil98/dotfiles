@@ -58,16 +58,16 @@ Get two independent sets of reviewers to look for what makes the code harder to 
 
 ## 3. Check, merge and plan
 
-1. **Merge findings that point at the same mechanism,** across both sets. Several reviewers finding the same thing is expected, and the tags show how many did. Tag each one with who found it, as `[simplify:reuse #3, sniff #2]`.
+1. **Merge findings that point at the same mechanism,** across both sets. Several reviewers finding the same thing is expected, and Found by shows how many did. Findings are in the shape [findings.md](${CLAUDE_PLUGIN_ROOT}/references/findings.md) gives.
 2. **Check each finding before it goes in.** Open the lines and grep the callers, then mark it ✓.
    - Reviewers are usually right about where something is.
    - They're less reliable about counts, and about "nothing else calls this".
    - A finding that fails the check goes under Dropped, with one line on why.
-3. **Sort what's left:**
-   - **Bugs:** correctness problems found along the way.
-   - **Decisions:** where the right answer depends on what the user wants. Give the options, what each one costs, and your lean.
-   - **Cleanups:** everything else not marked older.
+3. **Sort what's left by kind:**
+   - **Bugs:** findings of kind bug.
+   - **Cleanups:** smells not marked older.
    - **Older problems:** for new code or an MR, findings marked older, which stay apart from the change's own cleanups.
+   - **Decisions:** where the right fix depends on what the user wants. These are questions about findings, not findings themselves. Give the options, what each one costs, and your lean.
 4. **Order the plan.**
    - Bugs come first, then the refactors that unblock other steps, then the rest. Moves between packages go last, since they churn imports.
    - Each step is one reviewable commit.
