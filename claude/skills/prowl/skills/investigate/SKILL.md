@@ -10,7 +10,7 @@ description: >-
   backed by evidence, of the root cause or causes and how far they reach.
   Use when something is wrong, or someone says it is, and the cause hasn't
   been verified. Covers code only, not running systems. It never fixes:
-  the fix is designed afterwards, from the account.
+  the fix is designed afterwards from the account, such as with prowl:design.
 argument-hint: "[report, review comment, error, or symptom]"
 ---
 
@@ -85,4 +85,4 @@ Run another round of hunts only for a specific question that's still open.
 
 ## 5. Hand back
 
-Write the account in the shape [report.md](report.md) gives, and keep it short. Hand it to the user, or to the skill that called this one, and stop. What to do about the problem is their decision.
+Write the account in the shape [report.md](report.md) gives, and keep it short. Hand it to the user, or to the skill that called this one, and stop. What to do about the problem is their decision. `prowl:design` can take its findings by number.

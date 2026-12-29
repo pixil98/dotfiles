@@ -76,7 +76,7 @@ Get two independent sets of reviewers to look for what makes the code harder to 
 
 ## 4. Hand back
 
-Give a short summary:
+Give a short summary, and note that `prowl:design` can take any finding by number, or `prowl:build` a plan step:
 - the top line
 - the bugs
 - the decisions, with your lean on each
