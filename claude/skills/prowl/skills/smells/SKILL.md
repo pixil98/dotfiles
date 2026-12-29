@@ -35,7 +35,7 @@ Get two independent sets of reviewers to look for what makes the code harder to 
   | **A whole branch or tree,** or a path within one | All of it, not only what changed | None | None: everything is under review |
 
   - **When the request doesn't say,** it's new code, meaning the current change.
-  - **If the kind is still unclear and no one can answer,** state the kind you chose, carry on, and say so in the report.
+  - **If the kind is still unclear,** raise it as a decision, as `${CLAUDE_PLUGIN_ROOT}/references/decisions.md` says.
   - **Leave out** generated code, vendored code, and code the project says is dead.
   - **Count lines** per package, non-test and test.
 - **Make one snapshot for each reviewer,** five in all: one for each of simplify's four and one for sniff. [workers.md](${CLAUDE_PLUGIN_ROOT}/references/workers.md) says how.

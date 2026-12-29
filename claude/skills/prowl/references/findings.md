@@ -70,7 +70,7 @@ A worker proposes the decoration, and the coordinator confirms it when it checks
 - **blocking:** a bug in what the change adds or alters, an investigation's root cause, or a smell the change introduces where the better shape is clear. That smell works today, but the next change would build on it.
 - **if-minor:** something in the change whose fix is small and doesn't widen the change.
 - **non-blocking:** anything marked older, every nitpick, and an improvement to code the change didn't make worse.
-- **A question's decoration** says whether it would block if the concern turns out to be real. The coordinator turns every question into a decision for the user.
+- **A question's decoration** says whether it would block if the concern turns out to be real. The coordinator turns every question into a decision, raised as [decisions.md](decisions.md) says.
 
 ### Order
 

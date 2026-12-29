@@ -21,6 +21,8 @@ The skills can be chained in different ways: `investigate` or `smells` produce f
 
 `references/bolt-ons.md`, `overlap.md`, `files.md` and `go-smells.md` are the catalogs of what good code looks like. `sniff` reviews against them, `design` plans against them, and `build` checks each step for overlap.
 
+`references/decisions.md` says how every stage raises a decision rather than making it, and who decides: the user when they're there, or else the skill that called it.
+
 `references/findings.md` is shared too: the one shape every worker and both coordinators write a finding in, and the marks that say how each claim is known.
 
 Planned: `deliver`, which routes a request through investigation, design, building and review.

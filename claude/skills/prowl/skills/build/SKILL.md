@@ -22,7 +22,7 @@ Carry out a design, a step at a time, and hand each step over with proof that it
 - **Work where the caller says,** on a branch named as the repo or the user's conventions say.
 - **Commit only when told to.** Each step is its own commit, with a message in the repo's or the user's style. Leave a step that's waiting for review uncommitted or staged, so each step's diff stays apart.
 - **Don't push, and don't call remote services,** unless the user asks.
-- **When no one can answer:** state what you chose, carry on, and list it in the handover.
+- **Raise decisions; don't make them,** as `${CLAUDE_PLUGIN_ROOT}/references/decisions.md` says. The user decides when they're there, or else the skill that called this one.
 
 ## Each step
 
@@ -45,4 +45,4 @@ After each step, report under these headings, even when one finds nothing:
 - **Test data:** what you renamed, or that nothing needed it.
 - **Overlap check:** what you found, and whether it's significant or small.
 
-When the last step is done, hand back a summary: the steps and their commits, anything deferred, and every assumption made. Suggest running `prowl:smells` on the result.
+When the last step is done, hand back a summary: the steps and their commits, anything deferred, every small difference from the design, and any decision still open. Suggest running `prowl:smells` on the result.

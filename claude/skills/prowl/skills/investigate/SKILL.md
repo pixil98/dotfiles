@@ -31,7 +31,7 @@ Find out what's actually wrong behind what you were told, why, and how far it re
 - **Code only.** If seeing the problem needs a running system, such as a cluster or a live service, say what you'd need and hand back.
 - **Nothing outside the snapshots changes.** Hunts experiment in their own snapshots, and the user's checkout stays as it was. In the repository, only add and remove your own snapshots.
 - **Never fix.** The account ends with the facts. A fix sketched inside it would be read as the plan before anyone has reviewed the facts.
-- **When no one can answer,** because you're a subagent or nobody is watching: state what you assumed, carry on, and list it under open questions.
+- **Raise decisions; don't make them.** When the evidence doesn't settle something, such as which reading of a report is meant, raise it as `${CLAUDE_PLUGIN_ROOT}/references/decisions.md` says. The user decides when they're there, or else the skill that called this one.
 
 ## 1. Sort what you're told
 
@@ -40,7 +40,7 @@ Split it into:
 - **Interpretations:** what they think caused it. Each is one hypothesis among several, however sure it sounds.
 - **Requests:** what they want done. Out of scope here.
 
-Restate the problem as a symptom someone could observe: expected this, got that, here. If you can't, ask before going further, since only the reporter can fix a misread report. Otherwise investigate first, and ask only what the code can't tell you.
+Restate the problem as a symptom someone could observe: expected this, got that, here. If you can't, raise it as a decision before going further, since only the reporter can fix a misread report. Otherwise investigate first, and raise only what the code can't tell you.
 
 Where it came from changes what to check first:
 - **A bug report or error:** people paraphrase error messages. Get the exact text, and grep the code for where it comes from.

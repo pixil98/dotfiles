@@ -30,8 +30,8 @@ A design says what a change will be, before any code is written, in a shape `pro
 ## Not doing
 - <findings or parts left out, and why>.
 
-## Assumptions
-- <each choice made because no one could answer>.
+## Open decisions
+- <each decision raised, as decisions.md says, and not yet made>.
 ```
 
 ## The rules for steps
