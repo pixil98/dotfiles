@@ -41,10 +41,10 @@ If the project has a roadmap or TODO, take its next five to eight items. Say whe
 
 Check what's under review for overlap, as `${CLAUDE_PLUGIN_ROOT}/references/overlap.md` says.
 
-## 3. Placement
+## 3. Architecture
 
-- **For Go,** read `${CLAUDE_PLUGIN_ROOT}/references/go-placement.md` and check against its smells. Map the imports with `go list -f '{{.ImportPath}}: {{join .Imports " "}}' ./...`, filtered to the module.
-- **For another language,** use that language's conventions for module layout and naming, and say which ones you used.
+- **For Go,** read `${CLAUDE_PLUGIN_ROOT}/references/go-smells.md` and check against all of its smells, not only those about where code lives. Map the imports with `go list -f '{{.ImportPath}}: {{join .Imports " "}}' ./...`, filtered to the module.
+- **For another language,** use that language's conventions for module layout, dependencies, wiring and lifecycle, and say which ones you used.
 
 ## 4. Files
 
@@ -54,7 +54,7 @@ Check how code is split into files, and how each file is laid out, against `${CL
 
 Your final message is the report, so don't write it to a file. Write each finding in the shape `${CLAUDE_PLUGIN_ROOT}/references/findings.md` gives, most important first, with a suggested fix and a size. Your prompt includes that shape. Also:
 
-- **Name the angle that found it** at the end of its title line: bolt-on, overlap, roadmap, placement or files.
+- **Name the angle that found it** at the end of its title line: bolt-on, overlap, roadmap, architecture or files.
 - **The suggested fix says where the code should live:** which package, which file, and where in the file.
 - **Mark it older** only for new code or an MR.
 

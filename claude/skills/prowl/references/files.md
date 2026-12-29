@@ -1,6 +1,6 @@
 # Files
 
-How code is split into files, and how each file is laid out. `sniff` checks code under review against these. `design` uses them to say which file new code goes in, and where in that file. For Go, [go-placement.md](go-placement.md) has them as smells, under "Files within a package".
+How code is split into files, and how each file is laid out. `sniff` checks code under review against these. `design` uses them to say which file new code goes in, and where in that file. For Go, [go-smells.md](go-smells.md) adds the file smells specific to Go, under "Files within a package".
 
 ## How code is split into files
 

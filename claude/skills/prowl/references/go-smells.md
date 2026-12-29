@@ -1,6 +1,6 @@
-# Go placement
+# Go smells
 
-Where Go code should live, and the smells that show it doesn't. This is a copy, taken on 2026-12-28 from a go-architecture skill, with interface rules from a go-style skill folded in. Two smells were added from real reviews: a component that knows where its files live, and a name that claims more than it covers. "Files within a package" draws on go-style's rules for files and declaration order, Google's Go style guide ("Package size", in its best practices), and a real review. prowl keeps its own copy so it works where those skills aren't installed. The plugin's README says where the copies came from.
+The shape good Go code takes, then the smells that depart from it: where code lives, how it's wired, started and stopped, how it grows, and how it's tested. `sniff` checks code against these, and `design` checks a plan against them. This is a copy, taken on 2026-12-28 from a go-architecture skill, with interface rules from a go-style skill folded in. Two smells were added from real reviews: a component that knows where its files live, and a name that claims more than it covers. "Files within a package" draws on go-style's rules for files and declaration order, Google's Go style guide ("Package size", in its best practices), and a real review. prowl keeps its own copy so it works where those skills aren't installed. The plugin's README says where the copies came from.
 
 ## The shape to expect
 
@@ -13,6 +13,7 @@ internal/<adapter>/        one subpackage per external system it wraps
 ```
 
 - **One package per responsibility,** named for what it provides. You should be able to say what a package is for in one sentence.
+- **Every package has a `doc.go`** saying what it's for and what it may depend on. If the repo has an `AGENTS.md` or `CLAUDE.md` that maps the packages, read it first.
 - **Dependencies point inward.** The core imports nothing else in the module. Features and adapters import the core, and only `command` imports everything.
 - **An external library appears in exactly one adapter package.**
 - **No cycles.** If two packages need each other, what they share is a contract.
@@ -20,6 +21,7 @@ internal/<adapter>/        one subpackage per external system it wraps
 - **Dependencies are passed in, never fetched:** required ones as constructor parameters, optional settings as functional options.
 - **Every long-running component has one lifecycle shape.** Whoever starts a goroutine owns it. Constructors build, and don't start work.
 - **Transport, domain and storage are separate,** and types stay on their side of each boundary.
+- **Wrap when it keeps a concern out of the core logic.** A wrapper that implements the interface it decorates can add metrics, retries or logging without touching what it wraps, and is wired in `command`. Don't wrap for its own sake: a wrapper that adds nothing over one direct call is just indirection.
 
 ## Interfaces
 
@@ -68,6 +70,7 @@ internal/<adapter>/        one subpackage per external system it wraps
 | `go f()` that nothing waits for or can stop | Leaks, lost errors, and work cut off at shutdown | The starter stops it, waits for it, and collects its error |
 | A constructor that starts goroutines, connections or timers | Building something has side effects | Build in the constructor, and start in a separate call |
 | Components that start or stop differently from each other | `command` grows special cases, and shutdown order is left to chance | One lifecycle interface for all of them |
+| `time.Sleep` to wait for something, or a poll loop that ignores `ctx` | Slow, flaky, and impossible to shut down promptly | Wait on the event, a channel or a ticker, in a `select` with `ctx.Done()` |
 | `context.Background()` below `command`, or a context kept in a struct | Work can't be cancelled or given a deadline | Take a `ctx` parameter and pass it down |
 | A channel in an exported API where a method or callback would do | Callers must know who closes it and how full it gets | Expose a method, and keep channels inside |
 | Mutable state shared across packages behind a mutex | Every package must get the locking right | Give the state one owner, and let others ask it |
@@ -79,6 +82,7 @@ internal/<adapter>/        one subpackage per external system it wraps
 | A handler with business logic or storage calls in it | The logic can't be reused or tested without the transport | Parse in the handler, and call the domain through an interface |
 | Request, response or generated types in the core | The domain changes whenever the API does | Map to domain types at the edge |
 | Storage or SDK types outside their adapter | Swapping or faking the store means touching the domain | Map them in the adapter |
+| Retries, timeouts or auth scattered through the domain | Inconsistent behavior, and the domain knows too much about transport | Put them in a wrapper or the adapter, wired in `command` |
 
 ### Extending code
 
@@ -92,18 +96,12 @@ internal/<adapter>/        one subpackage per external system it wraps
 
 ### Files within a package
 
-Go has no "one type, one file" convention. A file is focused enough that a reader can tell which file holds something, and small enough to find it once there. The standard library groups related code by file.
+Go has no "one type, one file" convention: the standard library groups related code by file. Check files against [files.md](files.md). These are the file smells specific to Go:
 
 | Smell | Why it hurts | Instead |
 |---|---|---|
-| Something other files use, sitting in a file named for one of them: a type several kinds share, kept in one kind's file | Readers look for it by name and don't find it | Move it to a file named for it, and move its tests too |
-| A rule or helper kept away from what it serves | Changing one means finding the other | Put it beside what it serves |
-| One file holding two concerns that change for different reasons | Each change wades through the other concern | Split it along the concerns |
-| A file of thousands of lines, or many tiny files for one concern | Things are hard to find either way | Group related code by file |
 | A `types.go` or `util.go` whose contents now share a clearer purpose | The name no longer says what's in it | Split it by that purpose. Until then, those names are fine |
 | A test in a test file that doesn't match its subject | Moving the code leaves the test behind | `foo_test.go` for `foo.go`, and move tests with their code |
-| A file that doesn't open with its main type | A reader meets the details before what they serve | The type first, then its methods, then construction details. With functional options: `Foo`, its methods, `NewFooConfig`, `NewFooOpt`, the `With*` functions, and `NewFoo` last |
-| A constructor away from its type, or a type's methods scattered among other code | A reader can't see a type's whole API in one place | Keep the `New*` next to its type, and its methods together after it |
 
 ### Tests
 
@@ -112,3 +110,4 @@ Go has no "one type, one file" convention. A file is focused enough that a reade
 | Tests that reach into another package's internals | Refactors break tests that should still pass | Test through the package's API |
 | A fake for everything, including pure logic | Tests check the fakes, not the behavior | Fake only at the seams |
 | A shared fakes package (`mocks/`) | Often a sign packages share more than they should | Keep a fake with the tests that use it |
+| Code that's hard to test | Usually a dependency fetched instead of passed in, or work started in a constructor | Fix the design, not the test |
