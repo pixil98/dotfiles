@@ -30,9 +30,10 @@ before something calls it; test data uses obviously fake names. Also
 anything they've said not to flag, such as a rename they've put off.>
 
 ## Report
-Your final message is the report, so don't write it to a file. Write each
-finding in the shape below, most important first, with a suggested fix
-and a size.
+Write your report to <the raw reports folder>/<your angle, or sniff>.md.
+Your final message is only a summary: how many findings, and the title
+line of each blocking one. Write each finding in the shape below, most
+important first, with a suggested fix and a size.
 
 <the "Marks", "The shape", "Which fields", "Labels and decorations" and
 "Kinds" sections of findings.md>

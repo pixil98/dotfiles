@@ -25,7 +25,8 @@ Every worker's prompt opens with the coordinator's template: [prompt.md](${CLAUD
   test or breaking a line to see which test fails. You don't need to undo
   them. If a finding rests on an experiment, say what you ran and what
   happened.
-- Outside the snapshot, change nothing. Don't touch <the user's checkout>:
+- Outside the snapshot, change nothing, apart from a report file your
+  prompt names. Don't touch <the user's checkout>:
   it may hold work in progress. Don't create or move branches or tags,
   don't push, and don't call remote services.
 - Other workers run at the same time. A server you start listens on a free

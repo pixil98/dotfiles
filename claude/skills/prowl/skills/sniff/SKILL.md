@@ -52,7 +52,7 @@ Check how code is split into files, and how each file is laid out, against `${CL
 
 ## Report
 
-Your final message is the report, so don't write it to a file. Write each finding in the shape `${CLAUDE_PLUGIN_ROOT}/references/findings.md` gives, most important first, with a suggested fix and a size. Your prompt includes that shape. Also:
+Write the report to the file your prompt names, and end with the short summary it asks for. If it names no file, your final message is the report. Write each finding in the shape `${CLAUDE_PLUGIN_ROOT}/references/findings.md` gives, most important first, with a suggested fix and a size. Your prompt includes that shape. Also:
 
 - **Name the angle that found it** at the end of its title line: bolt-on, overlap, roadmap, architecture or files.
 - **The suggested fix says where the code should live:** which package, which file, and where in the file.

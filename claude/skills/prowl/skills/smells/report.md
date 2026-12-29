@@ -4,7 +4,7 @@ Write for someone who will read it once, decide, and then work through it a step
 
 1. **Header.**
    - **Scope:** its kind, what was reviewed, and at which commit. Line numbers are as of that commit.
-   - **Passes:** simplify's four reviewers and sniff, plus anything that didn't run and why, and where the raw reports are.
+   - **Passes:** simplify's four reviewers and sniff, plus anything that didn't run and why, and where the reviewers' reports are.
    - **Marks:** findings are in the shape `${CLAUDE_PLUGIN_ROOT}/references/findings.md` gives, numbered F1, F2 and so on through the whole report. ✓ marks a claim you checked yourself. Everything else is what a reviewer reported.
 2. **Top line.** Three to six bullets:
    - whether the overall shape is sound
