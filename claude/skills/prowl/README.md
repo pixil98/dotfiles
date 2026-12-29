@@ -10,7 +10,7 @@ It's self-contained. It copies what it needs instead of calling personal skills,
 |---|---|---|
 | `smells` | Reviews a change, branch, PR or codebase for code smells, and hands back a checked report and a plan | simplify, run in the main session with its four subagents, and `sniff` in one subagent |
 | `sniff` | prowl's own smell check: bolt-ons, overlap, architecture (the Go smells, for Go), and how code is split into files. It changes nothing outside its snapshot. | nothing |
-| `investigate` | Works out the root cause or causes behind something it's told, treating all of it as claims, and hands back an account backed by evidence | `hunt`, one subagent per request |
+| `investigate` | Works out the root cause or causes behind something it's told, treating all of it as claims, and hands back an account backed by evidence | `hunt`, one subagent per request, unless one test or trace settles it |
 | `hunt` | Answers one investigation request: reproduce, trace, what changed, or test one hypothesis. It changes nothing outside its snapshot. | nothing |
 | `design` | Designs a change from findings or a request, before any code: where it lives, what's in the way, and the steps, each with how it will be shown to work | nothing |
 | `build` | Carries out a design a step at a time, proving each step and checking it for overlap and test data before handing it over | nothing |

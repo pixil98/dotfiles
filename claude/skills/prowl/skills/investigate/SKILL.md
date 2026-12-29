@@ -6,7 +6,7 @@ description: >-
   comment. It treats everything as a claim to check, including a cause the
   report already names. It plans the questions and the competing
   hypotheses, and sends each to a prowl:hunt subagent working on its own
-  snapshot. Then it checks what comes back, and hands back an account,
+  snapshot, or settles a small question itself. Then it checks what comes back, and hands back an account,
   backed by evidence, of the root cause or causes and how far they reach.
   Use when something is wrong, or someone says it is, and the cause hasn't
   been verified. Covers code only, not running systems. It never fixes:
@@ -40,11 +40,11 @@ Split it into:
 - **Interpretations:** what they think caused it. Each is one hypothesis among several, however sure it sounds.
 - **Requests:** what they want done. Out of scope here.
 
-Restate the problem as a symptom someone could observe: expected this, got that, here. If you can't, ask before going further, since only the reporter can fix a misread report.
+Restate the problem as a symptom someone could observe: expected this, got that, here. If you can't, ask before going further, since only the reporter can fix a misread report. Otherwise investigate first, and ask only what the code can't tell you.
 
 Where it came from changes what to check first:
 - **A bug report or error:** people paraphrase error messages. Get the exact text, and grep the code for where it comes from.
-- **A review comment:** the comment is the claim. Check whether the concern is real in this code, whether it's where the reviewer says, and whether it reaches beyond the line it's on.
+- **A review comment:** the comment is the claim. Check whether the concern is real in this code, whether it's where the reviewer says, and whether it reaches beyond the line it's on. For a design that isn't built yet, check the concern against the code the design would change.
 - **A failing or flaky test:** its failure is evidence, and its name is a claim.
 
 ## 2. Plan the requests
@@ -56,6 +56,8 @@ Each request is one question for one hunt:
 - **One per hypothesis:** the cause the report names, if it names one, and at least one other that would produce the same symptom. A cause the report names pulls you toward confirming it. So each hypothesis's hunt tries to break it, and says what evidence would tell it apart from the others.
 
 Combine small requests: one hunt can reproduce and trace. If the cause is plain once it's reproduced and traced, skip the hypothesis hunts, and say why.
+
+**If one test or one trace would settle it,** skip the hunts and do it yourself, in a snapshot of your own, as [workers.md](${CLAUDE_PLUGIN_ROOT}/references/workers.md) says. Follow `prowl:hunt`'s rules and gotchas while you do. Launch hunts when there are competing hypotheses, or questions that can run side by side.
 
 ## 3. Run the hunts
 
