@@ -2,7 +2,7 @@
 
 A Claude Code plugin of skills that carry code changes through checking and review. Its skills are invoked as `/prowl:<skill>`.
 
-It's self-contained. It copies what it needs instead of calling personal skills, so it works anywhere it's installed. It does use Claude Code's bundled simplify skill.
+It's self-contained. It copies what it needs instead of calling personal skills, so it works anywhere it's installed. It does use two of Claude Code's bundled skills: simplify, which `smells` runs, and code-review, which `deliver` runs to look for bugs.
 
 ## Skills
 
@@ -14,7 +14,7 @@ It's self-contained. It copies what it needs instead of calling personal skills,
 | `hunt` | Answers one investigation request: reproduce, trace, what changed, or test one hypothesis. It changes nothing outside its snapshot. | nothing |
 | `design` | Designs a change from findings or a request, before any code: where it lives, what's in the way, and the steps, each with how it will be shown to work | nothing |
 | `build` | Carries out a design a step at a time, proving each step and checking it for overlap and test data before handing it over | nothing |
-| `deliver` | Carries a bug report or feature request through investigate, design, build and smells, weighs each finding, and loops until no blocking finding it accepts is left. Later rounds review only what changed, and small fixes get a light review. It keeps the branch's history in logical chunks. | `investigate`, `design`, `build` and `smells`, in turn |
+| `deliver` | Carries a bug report or feature request through investigate, design, build, and a review for bugs and smells, weighs each finding, and loops until no blocking finding it accepts is left. Later rounds review only what changed, and small fixes get a light review. It keeps the branch's history in logical chunks. | `investigate`, `design`, `build`, then code-review and `smells`, in turn |
 
 The `prowler` agent (`agents/prowler.md`) runs `deliver` unattended, with the stages' skills preloaded. Launch it as the `prowl:prowler` subagent type with the request. It hands back a branch and a report.
 

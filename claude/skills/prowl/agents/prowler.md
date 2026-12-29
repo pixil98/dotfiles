@@ -3,7 +3,7 @@ name: prowler
 description: >-
   Runs prowl:deliver unattended. Give it a bug report or a feature request,
   and the base branch or commit if not HEAD. It investigates as needed,
-  designs, builds on its own branch, reviews the result for smells, weighs
+  designs, builds on its own branch, reviews the result for bugs and smells, weighs
   the findings, and loops until no blocking finding it accepts is left. It
   hands back the branch and a report. Use when the user wants a request
   carried all the way through without stopping for them.
