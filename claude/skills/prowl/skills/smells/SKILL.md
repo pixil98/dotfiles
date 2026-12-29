@@ -8,8 +8,9 @@ description: >-
   found and merges it. Use when asked to check a change for smells, review it
   for cleanups, or review it and give a report and a plan. It only reports,
   and never fixes. Differs from running simplify on its own, which applies
-  fixes, and from code-review, which looks for correctness bugs.
-argument-hint: "[branch, commit range, PR, or path; default: the current change]"
+  fixes, and from code-review, which looks for correctness bugs. A light
+  review runs prowl:sniff alone, for small follow-up fixes.
+argument-hint: "[branch, commit range, PR, or path; default: the current change; light for sniff alone]"
 ---
 
 # Smells
@@ -37,16 +38,21 @@ Get two independent sets of reviewers to look for what makes the code harder to 
   - **When the request doesn't say,** it's new code, meaning the current change.
   - **If the kind is still unclear,** raise it as a decision, as `${CLAUDE_PLUGIN_ROOT}/references/decisions.md` says.
   - **Leave out** generated code, vendored code, and code the project says is dead.
+- **Decide how many reviewers.**
+  - **Full,** the default: simplify's four reviewers and sniff.
+  - **Light:** sniff alone. Use it when the caller asks for it, such as for small fixes to code that has already had a full review.
 - **Decide where the report goes:** where the caller said, or else `docs/reviews/<date>-<topic>.md` in the repo, untracked. Each reviewer writes its own report to `<date>-<topic>-raw/<reviewer>.md` beside it, such as `sniff.md` or `reuse.md`. Make that folder before launching anyone.
   - **Count lines** per package, non-test and test.
-- **Make one snapshot for each reviewer,** five in all: one for each of simplify's four and one for sniff. [workers.md](${CLAUDE_PLUGIN_ROOT}/references/workers.md) says how.
+- **Make one snapshot for each reviewer:** five for a full review, one for a light one. [workers.md](${CLAUDE_PLUGIN_ROOT}/references/workers.md) says how.
 - **Gather what reviewers need,** since they can't see this conversation or your memory. They do load the CLAUDE.md files themselves.
   - the project's design docs, and its roadmap or TODO
   - the user's conventions that can be checked in code, from their rules and memory, and from CLAUDE.md where a reminder helps
 
   Fill in [prompt.md](prompt.md) with it.
 
-## 2. Run both
+## 2. Run the reviewers
+
+For a light review, do step 1 only.
 
 1. **Launch sniff first,** as workers.md says, with the filled-in prompt.md and sniff's snapshot.
 2. **Then invoke the simplify skill,** with these arguments:
@@ -55,7 +61,7 @@ Get two independent sets of reviewers to look for what makes the code harder to 
    - The filled-in prompt.md, for every reviewer it launches.
 
    It has you launch its four reviewers: reuse, simplification, efficiency and altitude. Give each one its own snapshot, then take their findings.
-3. **When all five finish,** deal with the snapshots as the "Afterwards" section of workers.md says.
+3. **When they all finish,** deal with the snapshots as the "Afterwards" section of workers.md says.
 
 ## 3. Check, merge and plan
 

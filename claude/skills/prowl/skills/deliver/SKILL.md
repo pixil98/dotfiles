@@ -57,7 +57,10 @@ Restate it in a line: for a bug, expected, got and where; for a feature, what wi
 
 ## 5. Review what was built
 
-Invoke `prowl:smells` with scope "new code": the branch's commits from the base to its tip.
+- **The first review is full:** invoke `prowl:smells` with scope "new code", the branch's commits from the base to its tip.
+- **A later review covers only what changed since the last one:** `git diff <the tip last reviewed> <the new tip>`, with the branch as context. Note each reviewed tip's hash, since the autosquash rebase rewrites the commits.
+  - **Full,** with `prowl:smells`, when the round fixed a blocking finding, or its fixes are a larger change, such as a new refactor or new behavior.
+  - **Light,** with `prowl:smells` asked for sniff alone, when the round only fixed if-minor or non-blocking findings and the fixes are small.
 
 ## 6. Weigh each finding
 
@@ -78,7 +81,7 @@ Answer every finding in the change the way an author answers review comments. Gi
 
 ## 7. Loop
 
-Take the findings marked fix back through `prowl:design`, `prowl:build` and `prowl:smells`, with the same branch and base. The order of the stages is the usual path, not a fixed one. From any stage, go back to `prowl:investigate` when a decision needs facts, or to `prowl:design` when `prowl:build` hands back.
+Take the findings marked fix back through `prowl:design` and `prowl:build`, then review them as section 5 says, with the same branch and base. The order of the stages is the usual path, not a fixed one. From any stage, go back to `prowl:investigate` when a decision needs facts, or to `prowl:design` when `prowl:build` hands back.
 
 **Keep the history in logical chunks:**
 - **Each design step is one commit.** A refactor and the change it makes room for are separate commits.
@@ -89,6 +92,7 @@ Take the findings marked fix back through `prowl:design`, `prowl:build` and `pro
 
 **Stop when:**
 - no blocking finding you marked fix is left, and the if-minor ones you marked fix are done
+- a light review finds nothing blocking. Weigh its findings, and defer the rest to the hand-back rather than starting another round for them
 - a round doesn't reduce the blocking findings you marked fix, so the loop isn't converging
 - `prowl:build` hands back a second time
 - three review rounds have run, or three investigations for decisions, as a safety net
