@@ -1,0 +1,30 @@
+# prowl
+
+A Claude Code plugin of skills that carry code changes through checking and review. Its skills are invoked as `/prowl:<skill>`.
+
+It's self-contained. It copies what it needs instead of calling personal skills, so it works anywhere it's installed. It does use Claude Code's bundled simplify skill.
+
+## Skills
+
+| Skill | What it does | Calls |
+|---|---|---|
+| `smells` | Reviews a change, branch, PR or codebase for code smells, and hands back a checked report and a plan | simplify, run in the main session with its four subagents, and `sniff` in one subagent |
+| `sniff` | prowl's own smell check: bolt-ons, overlap, and Go placement. It changes nothing outside its snapshot. | nothing |
+
+Planned: `deliver`, which routes a request through investigation, design, steps and review, and `investigate`, which works out which investigation requests to make.
+
+## Copies
+
+Each copy can drift from its source. When the source changes, or prowl's copy does, diff the two and bring them back in line on purpose.
+
+| prowl file | Copied from | On |
+|---|---|---|
+| `skills/sniff/SKILL.md`, the bolt-ons and overlap sections | refactor-first: "Signs of a bolt-on", "Before handing it over" and "Don't overcorrect" | 2026-12-28 |
+| `skills/sniff/go-placement.md` | go-architecture's principles and code smells, plus go-style's `interfaces.md`, with two smells added. "Files within a package" draws on go-style's `naming.md` (files) and `functions.md` (declaration order), and on Google's Go style guide ("Package size"). | 2026-12-28 |
+| `skills/smells/prompt.md` and `report.md` | the prompts and report from a whole-branch review run on 2026-12-26 | 2026-12-28 |
+
+## Trying it and installing it
+
+- **For one session:** `claude --plugin-dir ~/src/dotfiles/claude/skills/prowl`.
+- **Every session:** `install.sh` links each folder in `claude/skills/` into `~/.claude/skills/`. Claude Code loads a plugin folder found there as `prowl@skills-dir`.
+- Check a change with `claude plugin validate claude/skills/prowl`.

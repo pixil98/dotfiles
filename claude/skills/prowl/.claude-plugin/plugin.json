@@ -1,0 +1,5 @@
+{
+  "name": "prowl",
+  "version": "0.1.0",
+  "description": "Skills that carry code changes through checking and review. So far: smells, a code-smell review that runs simplify's reviewers and prowl's own check side by side and returns a checked report and plan."
+}

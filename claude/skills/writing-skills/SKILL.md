@@ -74,6 +74,7 @@ Before adding a line, check whether one already covers the failure. If it does, 
 
 - The repo is used at home and at work, so nothing specific to either: no internal hostnames, work tools, work plugins, or work repos, and no names, commit hashes, or paths from one project. Write the lesson in general terms. Machine-specific notes go in machine-local files, and project notes go in that project or in Claude's project memory.
 - One directory per skill under `claude/skills/`. `install.sh` links each into `~/.claude/skills/`. Link a skill only after the user has tried it.
+- A directory under `claude/skills/` that holds `.claude-plugin/plugin.json` is a plugin, not one skill. Its skills are in its own `skills/`, and Claude Code loads it from `~/.claude/skills/` as `<name>@skills-dir`.
 - Rules go in `claude/rules/`, one file each. `install.sh` links each into `~/.claude/rules/`.
 - Edit the files in the repo, not through the links in `~/.claude`.
 - Scripts use POSIX sh or the Python 3 standard library, so they run on macOS and Debian, and get table-driven tests.
