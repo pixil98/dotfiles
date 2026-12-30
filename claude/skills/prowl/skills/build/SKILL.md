@@ -29,7 +29,7 @@ Carry out a design, a step at a time, and hand each step over with proof that it
 1. **Make the change.**
    - **A refactor** changes no behavior. Keep tests passing, and change as few as possible. A test that needs a different assertion means behavior changed, so stop and say so.
    - **A change** comes with its tests, where tests for that code normally live.
-2. **Run the repo's checks:** build, formatting, lint and tests, as the repo runs them. A command is stopped after two minutes by default, so run a long suite in the background.
+2. **Run the repo's checks:** build, formatting, lint and tests, as the repo runs them. A command is stopped after two minutes by default, so run a long suite in the background. Run tests with a timeout, as the line on timeouts in the "What each worker is told" section of `${CLAUDE_PLUGIN_ROOT}/references/workers.md` says.
 3. **Show it works,** as the step's Shown by says. For a bug fix, run the reproducing test before the fix and after: it must fail first and pass after.
 4. **Break it on purpose.** Undo the key line of the change, or change it, and confirm a test fails. Name the tests that caught it, then restore the change. If nothing fails, the step isn't tested yet: add the test.
 5. **Check for overlap,** as `${CLAUDE_PLUGIN_ROOT}/references/overlap.md` says, against what this step touched or added.
