@@ -23,8 +23,10 @@ Every worker's prompt opens with the coordinator's template: [prompt.md](${CLAUD
   and it's thrown away afterwards. Work only there.
 - In the snapshot you may build, run tests and try edits, such as adding a
   test or breaking a line to see which test fails. You don't need to undo
-  them. To set an edit aside or bring a file back, use git in the snapshot
-  (git diff, git stash, git checkout -- <file>), never a copy outside it.
+  them. To set an edit aside, save it with git diff to a file in the
+  snapshot, and bring a file back with git checkout -- <file>. Never use
+  git stash: every snapshot shares the repository's one stash list, the
+  user's included. Never copy files outside the snapshot.
   If a finding rests on an experiment, say what you ran and what happened.
 - Outside the snapshot, change nothing, apart from a report file your
   prompt names. Don't touch <the user's checkout>:
