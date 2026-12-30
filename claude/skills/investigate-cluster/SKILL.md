@@ -1,6 +1,16 @@
 ---
-name: investigate
-description: Works out what is actually wrong behind a report, why it happens, and where else the same cause reaches, treating everything it's told as a claim to check. Use when something is wrong, or someone says it is, and the cause hasn't been verified, including when the report already names one. Covers bug reports, failing or flaky tests, errors and alerts, design or code review comments, and misbehaving Kubernetes clusters (pods, nodes, Flux, Helm, Talos). Also use before fixing a bug whose cause isn't obvious, and when another skill needs the facts of a problem. Produces an evidence-backed account, not a fix. It establishes the facts, and refactor-first or go-architecture decide the change. Not needed when your own edit just broke something and the cause is plain.
+name: investigate-cluster
+description: >-
+  Works out what is actually wrong with a running system, such as a
+  misbehaving Kubernetes cluster (pods, nodes, Flux, Helm, Talos) or an
+  alert, why it happens, and where else the same cause reaches, treating
+  everything it's told as a claim to check. Use when something live is
+  wrong, or someone says it is, and the cause hasn't been verified,
+  including when the report already names one. It only reads the cluster,
+  and a hook asks before any command that could change it. Produces an
+  evidence-backed account, not a fix. For a problem in code, such as a bug
+  report, a failing or flaky test, or a review comment, use
+  prowl:investigate instead.
 argument-hint: "[report, review comment, error, or symptom]"
 # Approves cluster reads that can't print secrets, and asks before every other
 # kubectl, helm, flux, or talosctl command in any permission mode. Stays
@@ -11,12 +21,14 @@ hooks:
     - matcher: "Bash"
       hooks:
         - type: command
-          command: 'f="$HOME/.claude/skills/investigate/scripts/cluster_guard.py"; if [ -f "$f" ]; then exec python3 -I "$f"; fi'
+          command: 'f="$HOME/.claude/skills/investigate-cluster/scripts/cluster_guard.py"; if [ -f "$f" ]; then exec python3 -I "$f"; fi'
 ---
 
 # Investigate
 
 Work out what is actually happening behind a report, why, and how far it reaches. Reports usually come from someone who saw a symptom and guessed at the rest, so they're often vague, partly wrong, or aimed at the wrong component. The result is an account someone else can design a fix from. Designing the fix isn't part of this.
+
+This covers running systems. When the cause turns out to be in code, hand the code part to prowl:investigate, with what you've established.
 
 On a running system (a cluster, a shared service, anything live), only read. Ask before anything that changes state, and don't read secret values. A restart or reconcile can wipe the evidence and make the problem worse.
 

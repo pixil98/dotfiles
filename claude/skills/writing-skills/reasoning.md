@@ -29,7 +29,7 @@ Both hold if a reason stays only when it changes how Claude handles a case the r
 - **Focused reviews.** The supervising developers ran separate review passes for security, test gaps, and overengineering, because one review covering everything "tends to produce generic advice". They also turned repeated instructions into hooks: "if I catch myself repeating the same instruction… that's a missing hook."
 - **Constraints over personas.** Kent Beck found personas change small behavior and constraints change architecture. His warning signs were loops and the agent disabling or deleting tests. ([Augmented Coding: Beyond the Vibes](https://newsletter.kentbeck.com/p/augmented-coding-beyond-the-vibes))
 
-## Lessons from writing the investigate skill
+## Lessons from writing the investigate skill (now investigate-cluster)
 
 The first draft of `investigate` looked fine. Checking it against the sources and the docs found these problems:
 

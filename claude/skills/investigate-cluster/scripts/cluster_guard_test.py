@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run with: python3 -I claude/skills/investigate/scripts/cluster_guard_test.py"""
+"""Run with: python3 -I claude/skills/investigate-cluster/scripts/cluster_guard_test.py"""
 
 import os
 import sys

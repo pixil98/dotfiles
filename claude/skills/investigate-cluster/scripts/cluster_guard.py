@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""PreToolUse hook registered by the investigate skill.
+"""PreToolUse hook registered by the investigate-cluster skill.
 
 For each Bash command it answers one of:
 - ask:   a kubectl, helm, flux, or talosctl command that isn't a known read,
@@ -180,7 +180,7 @@ DISCARDED_OUTPUT = re.compile(
 SHELL_EXPANSION = set("$`\n\r")
 MAX_DEPTH = 3
 
-NOT_A_READ = "isn't on the investigate skill's list of read-only commands"
+NOT_A_READ = "isn't on the investigate-cluster skill's list of read-only commands"
 PRINTS_SECRETS = "can print secret values"
 APPROVED = "cluster read that can't print secrets"
 
@@ -484,7 +484,7 @@ def main():
         json.dump({"hookSpecificOutput": {
             "hookEventName": "PreToolUse",
             "permissionDecision": verdict,
-            "permissionDecisionReason": "investigate: " + reason,
+            "permissionDecisionReason": "investigate-cluster: " + reason,
         }}, sys.stdout)
     return 0
 
