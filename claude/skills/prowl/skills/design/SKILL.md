@@ -7,9 +7,10 @@ description: >-
   where the change should live and what's in the way, then plans refactor
   steps before the change itself, each with how it will be shown to work.
   Before a design that reshapes code, it asks for a go-ahead, from the user
-  or from the skill that called it. Use after an investigation or a review, or
-  before adding to existing code, when the fix or feature isn't a one-line
-  edit. It writes no code.
+  or from the skill that called it. Use when prowl:deliver calls it, or when
+  someone asks for a written design to hand to prowl:build. It's for prowl's
+  own pipeline, not for planning a change made directly in a session. It
+  writes no code.
 argument-hint: "[findings by number and the report's path, or the change wanted]"
 ---
 
